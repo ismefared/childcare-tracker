@@ -38,6 +38,7 @@ import {
   updateProduct,
 } from '@/database/repositories/products.repo';
 import { listAuditEvents } from '@/database/repositories/audit.repo';
+import { listMedicationRecords } from '@/database/repositories/medication.repo';
 import { clearAllData } from '@/services/backup.service';
 import { formatLocalDate } from '@/utils/date';
 import { makeDraftInput, makeRecord, makeActiveConfig } from '../fixtures/clinicalFixtures';
@@ -441,6 +442,58 @@ describe('illness episodes repository', () => {
         endDate: pastDate(3),
       }),
     ).rejects.toThrow();
+  });
+});
+
+
+describe('medication history queries', () => {
+  it('filters by child, medication, status and date range and sorts newest first', async () => {
+    await db.medicationRecords.bulkAdd([
+      makeRecord({
+        id: 'r1',
+        childId: 'c1',
+        medicationId: 'PARACETAMOL',
+        activeIngredient: 'PARACETAMOL',
+        status: 'ADMINISTERED',
+        calculatedAt: '2026-03-10T10:00:00.000Z',
+        administeredAt: '2026-03-10T10:05:00.000Z',
+      }),
+      makeRecord({
+        id: 'r2',
+        childId: 'c2',
+        medicationId: 'IBUPROFEN',
+        activeIngredient: 'IBUPROFEN',
+        status: 'CALCULATED',
+        calculatedAt: '2026-03-11T10:00:00.000Z',
+        administeredAt: undefined,
+        administeredDoseMg: undefined,
+        administeredVolumeMl: undefined,
+      }),
+      makeRecord({
+        id: 'r3',
+        childId: 'c1',
+        medicationId: 'IBUPROFEN',
+        activeIngredient: 'IBUPROFEN',
+        status: 'CANCELLED',
+        calculatedAt: '2026-04-01T10:00:00.000Z',
+        administeredAt: undefined,
+        administeredDoseMg: undefined,
+        administeredVolumeMl: undefined,
+      }),
+    ]);
+
+    expect((await listMedicationRecords({ childId: 'c1' })).map((r) => r.id)).toEqual([
+      'r3',
+      'r1',
+    ]);
+    expect(
+      await listMedicationRecords({ childId: 'c1', medicationId: 'IBUPROFEN' }),
+    ).toHaveLength(1);
+    expect(await listMedicationRecords({ status: 'ADMINISTERED' })).toHaveLength(1);
+    expect(
+      await listMedicationRecords({ fromDate: '2026-03-01', toDate: '2026-03-31' }),
+    ).toHaveLength(2);
+    expect((await listMedicationRecords({})).map((r) => r.id)).toEqual(['r3', 'r2', 'r1']);
   });
 });
 
