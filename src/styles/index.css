@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f8f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f1edf9;
+  --primary: #6d45b5;
+  --primary-dark: #50318c;
+  --primary-contrast: #ffffff;
+  --secondary: #ede7f7;
+  --text-primary: #252033;
+  --text-secondary: #665f75;
+  --border: #e2dcef;
+  --success: #16845b;
+  --success-bg: #e6f5ee;
+  --warning: #8a5f10;
+  --warning-bg: #fdf3df;
+  --danger: #c63d48;
+  --danger-bg: #fdecee;
+  --ring: #6d45b5;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #14111c;
+  --surface: #1f1a2b;
+  --surface-muted: #2a2439;
+  --primary: #b79cf0;
+  --primary-dark: #cbb6f7;
+  --primary-contrast: #1a1128;
+  --secondary: #33294a;
+  --text-primary: #f4f0fb;
+  --text-secondary: #bdb5cf;
+  --border: #3b3350;
+  --success: #5fd0a0;
+  --success-bg: #123527;
+  --warning: #e7b75c;
+  --warning-bg: #3a2f1a;
+  --danger: #f08a94;
+  --danger-bg: #3c2026;
+  --ring: #b79cf0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-secondary: var(--secondary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-ring: var(--ring);
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgba(20, 17, 28, 0.55);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

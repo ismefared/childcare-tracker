@@ -1,0 +1,11 @@
+export function newId(prefix: string): string {
+  const randomPart =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  return `${prefix}_${randomPart}`;
+}
+
+export function nowIso(): string {
+  return new Date().toISOString();
+}
