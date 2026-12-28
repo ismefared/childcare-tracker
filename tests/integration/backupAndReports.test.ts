@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { db } from '@/database/db';
-import { createChild } from '@/database/repositories/children.repo';
+import { createChild, updateChild } from '@/database/repositories/children.repo';
 import {
   activateConfig,
   createDraftConfig,
@@ -76,8 +76,11 @@ async function seedData() {
 
 describe('JSON backup and restore', () => {
   it('exports a checksummed envelope and restores it in a full replace', async () => {
-    await seedData();
+    const { child } = await seedData();
+    const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w==';
+    await updateChild(child.id, { photoDataUrl: photo });
     const envelope = await buildBackup();
+    expect(envelope.data.children[0]?.photoDataUrl).toBe(photo);
     expect(envelope.schemaVersion).toBe(1);
     expect(envelope.appName).toContain('ChildCare');
     expect(envelope.checksum).toMatch(/^[a-f0-9]{64}$/);
@@ -105,6 +108,7 @@ describe('JSON backup and restore', () => {
 
     await restoreFromEnvelope(preview.envelope);
     expect(await db.children.count()).toBe(1);
+    expect((await db.children.get(child.id))?.photoDataUrl).toBe(photo);
     expect(await db.growthRecords.count()).toBe(1);
     expect(await db.medicationProducts.count()).toBe(1);
     expect(await db.clinicalConfigs.count()).toBe(1);

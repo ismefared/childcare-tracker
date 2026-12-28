@@ -1,4 +1,5 @@
 import { Globe2, Moon, Sun } from 'lucide-react';
+import { ChildAvatar } from '@/components/children/ChildAvatar';
 import { useSelectedChild } from '@/app/providers/SelectedChildProvider';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ export function AppHeader() {
   const { app, a11y, t, locale, setLocale } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const { children, selectedChildId, setSelectedChildId } = useSelectedChild();
+  const headerChild = children.find((child) => child.id === selectedChildId);
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-md">
@@ -26,12 +28,11 @@ export function AppHeader() {
           {children.length > 0 ? (
             <label className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-surface-secondary/60 px-2.5 py-1.5">
               <span className="visually-hidden">{t('Selected child')}</span>
-              <span
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-bold text-primary-dark dark:text-primary"
-                aria-hidden="true"
-              >
-                {children.find((child) => child.id === selectedChildId)?.name.slice(0, 1).toUpperCase() ?? '?'}
-              </span>
+              <ChildAvatar
+                name={headerChild?.name ?? '?'}
+                photoDataUrl={headerChild?.photoDataUrl}
+                size="sm"
+              />
               <select
                 aria-label={t('Selected child')}
                 className="min-h-8 max-w-32 bg-transparent pr-1 text-sm font-medium text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:max-w-48"

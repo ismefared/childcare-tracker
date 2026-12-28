@@ -295,3 +295,38 @@ test('language and theme preferences switch and persist across reloads', async (
   );
   expect(seriousDark, JSON.stringify(seriousDark, null, 2)).toEqual([]);
 });
+
+
+test('uploads a child profile photo and shows it across the app', async ({ page }) => {
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAFgwJ/lw5D7wAAAABJRU5ErkJggg==',
+    'base64',
+  );
+  await page.goto('/children');
+  await page.getByRole('button', { name: 'Add your first child' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Child name').fill('Photo Child');
+  await dialog.getByLabel('Date of birth').fill('2024-01-15');
+  await dialog.getByLabel('Upload child photo').setInputFiles({
+    name: 'child.png',
+    mimeType: 'image/png',
+    buffer: png,
+  });
+  await expect(dialog.locator('img[src^="data:image/jpeg;base64,"]')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Save child' }).click();
+  await expect(page.getByRole('heading', { name: 'Photo Child' }).first()).toBeVisible();
+  await expect(page.locator('img[src^="data:image/jpeg;base64,"]').first()).toBeVisible();
+
+  await page.goto('/');
+  await expect(page.locator('main img[src^="data:image/jpeg;base64,"]').first()).toBeVisible();
+  await page.reload();
+  await expect(page.locator('main img[src^="data:image/jpeg;base64,"]').first()).toBeVisible();
+
+  // Removing the photo falls back to the initial avatar.
+  await page.goto('/children');
+  await page.getByRole('button', { name: 'Edit' }).click();
+  const editDialog = page.getByRole('dialog');
+  await editDialog.getByRole('button', { name: 'Remove photo' }).click();
+  await editDialog.getByRole('button', { name: 'Save child' }).click();
+  await expect(page.locator('img[src^="data:image/jpeg;base64,"]')).toHaveCount(0);
+});

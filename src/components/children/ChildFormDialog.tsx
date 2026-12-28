@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState, type ChangeEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -14,7 +14,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { ChildAvatar } from '@/components/children/ChildAvatar';
+import { buttonClasses } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
+import {
+  CHILD_PHOTO_ACCEPT,
+  ChildPhotoError,
+  fileToChildPhotoDataUrl,
+} from '@/utils/image';
+import { Upload, X } from 'lucide-react';
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Child name is required.'),
@@ -53,15 +61,44 @@ function toDefaults(child?: Child): FormValues {
 export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFormDialogProps) {
   const { t } = useI18n();
   const formId = useId();
+  const photoInputId = useId();
   const [serverError, setServerError] = useState('');
+  const [photoDataUrl, setPhotoDataUrl] = useState(child?.photoDataUrl ?? '');
+  const [photoError, setPhotoError] = useState('');
+  const [photoBusy, setPhotoBusy] = useState(false);
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: toDefaults(child),
   });
+  const watchedName = watch('name');
+
+  const photoErrorMessage = (code: string) => {
+    if (code === 'TYPE') return t('Photo must be a JPG, PNG or WebP image.');
+    if (code === 'SIZE') return t('Photo must be 5 MB or smaller.');
+    return t('Photo could not be processed. Please try another image.');
+  };
+
+  const handlePhotoChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setPhotoError('');
+    setPhotoBusy(true);
+    try {
+      setPhotoDataUrl(await fileToChildPhotoDataUrl(file));
+    } catch (error) {
+      setPhotoError(
+        photoErrorMessage(error instanceof ChildPhotoError ? error.code : 'PROCESS'),
+      );
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError('');
@@ -73,6 +110,7 @@ export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFor
         allergies: values.allergies.split(',').map((item) => item.trim()),
         medicalConditions: values.medicalConditions.split(',').map((item) => item.trim()),
         medicalNotes: values.medicalNotes,
+        photoDataUrl: photoDataUrl || null,
       };
       const saved = child ? await updateChild(child.id, payload) : await createChild(payload);
       onOpenChange(false);
@@ -101,6 +139,67 @@ export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFor
     >
       <form id={formId} onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
         {serverError ? <Alert variant="danger">{serverError}</Alert> : null}
+
+        <div className="flex flex-col gap-2 rounded-xl border border-border bg-surface-secondary/40 p-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <ChildAvatar
+              name={watchedName || child?.name || '?'}
+              photoDataUrl={photoDataUrl || undefined}
+              size="xl"
+              className="shadow-sm ring-2 ring-surface"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-text-primary">{t('Child photo')}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">
+                {t('Photo is optional. It is resized and stored only on this device.')}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <input
+                  id={photoInputId}
+                  type="file"
+                  accept={CHILD_PHOTO_ACCEPT}
+                  className="visually-hidden"
+                  aria-label={t('Upload child photo')}
+                  onChange={(event) => void handlePhotoChange(event)}
+                  disabled={photoBusy}
+                />
+                <label
+                  htmlFor={photoInputId}
+                  className={buttonClasses({
+                    variant: 'outline',
+                    size: 'sm',
+                    className: photoBusy ? 'pointer-events-none opacity-50' : 'cursor-pointer',
+                  })}
+                >
+                  <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                  {photoBusy
+                    ? t('Processing…')
+                    : photoDataUrl
+                      ? t('Change photo')
+                      : t('Upload photo')}
+                </label>
+                {photoDataUrl ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setPhotoDataUrl('');
+                      setPhotoError('');
+                    }}
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t('Remove photo')}
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          </div>
+          {photoError ? (
+            <p role="alert" className="text-sm text-danger">
+              {photoError}
+            </p>
+          ) : null}
+        </div>
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="child-name">{t('Child name')}</Label>

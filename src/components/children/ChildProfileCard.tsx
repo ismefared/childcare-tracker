@@ -1,22 +1,11 @@
 import { Archive, ArchiveRestore, CheckCircle2, Pencil, Trash2 } from 'lucide-react';
+import { ChildAvatar } from '@/components/children/ChildAvatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useI18n } from '@/i18n';
 import type { Child } from '@/types/domain';
 import { calculateAge, formatAge, formatDisplayDate } from '@/utils/date';
-
-const AVATAR_PALETTE = [
-  'bg-primary-100 text-primary-dark dark:text-primary',
-  'bg-success-bg text-success',
-  'bg-info-bg text-info',
-  'bg-warning-bg text-warning',
-];
-
-function avatarTone(name: string): string {
-  const total = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-  return AVATAR_PALETTE[total % AVATAR_PALETTE.length];
-}
 
 function safeAge(child: Child): string {
   try {
@@ -55,12 +44,12 @@ export function ChildProfileCard({
       className={`flex flex-col gap-4 p-5 transition-colors ${child.archived ? 'bg-surface-secondary/40' : ''} ${selected ? 'border-primary/50 ring-2 ring-primary/10' : ''}`}
     >
       <div className="flex items-start gap-3">
-        <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-bold ${avatarTone(child.name)}`}
-          aria-hidden="true"
-        >
-          {child.name.slice(0, 1).toUpperCase()}
-        </div>
+        <ChildAvatar
+          name={child.name}
+          photoDataUrl={child.photoDataUrl}
+          size="lg"
+          className="ring-2 ring-surface"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="truncate text-lg font-semibold">{child.name}</h2>

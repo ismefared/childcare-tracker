@@ -35,6 +35,8 @@ export interface Child {
   allergies: string[];
   medicalConditions: string[];
   medicalNotes?: string;
+  /** Optional square JPEG data URL stored locally; never remote. */
+  photoDataUrl?: string;
   archived: boolean;
   createdAt: string;
   updatedAt: string;

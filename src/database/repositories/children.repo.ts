@@ -2,6 +2,7 @@ import { db } from '@/database/db';
 import type { Child } from '@/types/domain';
 import { isFutureLocalDate, isValidDateString } from '@/utils/date';
 import { AppError } from '@/utils/errors';
+import { isValidChildPhotoDataUrl } from '@/utils/image';
 import { newId, nowIso } from '@/utils/ids';
 import { recordAudit } from './audit.repo';
 
@@ -12,6 +13,8 @@ export interface ChildInput {
   allergies?: string[];
   medicalConditions?: string[];
   medicalNotes?: string;
+  /** Pass a data URL to set/change the photo, or null/empty to remove it. */
+  photoDataUrl?: string | null;
 }
 
 function cleanStrings(values: string[] | undefined): string[] {
@@ -30,6 +33,14 @@ function validateChildInput(input: Partial<ChildInput>): void {
     if (isFutureLocalDate(input.dateOfBirth)) {
       throw new AppError('VALIDATION', 'Date of birth cannot be in the future.');
     }
+  }
+  if (
+    input.photoDataUrl !== undefined &&
+    input.photoDataUrl !== null &&
+    input.photoDataUrl !== '' &&
+    !isValidChildPhotoDataUrl(input.photoDataUrl)
+  ) {
+    throw new AppError('VALIDATION', 'Child photo data is invalid.');
   }
   if (
     input.gender !== undefined &&
@@ -65,6 +76,7 @@ export async function createChild(input: ChildInput): Promise<Child> {
     allergies: cleanStrings(input.allergies),
     medicalConditions: cleanStrings(input.medicalConditions),
     medicalNotes: input.medicalNotes?.trim() || undefined,
+    photoDataUrl: input.photoDataUrl || undefined,
     archived: false,
     createdAt: timestamp,
     updatedAt: timestamp,
@@ -103,6 +115,10 @@ export async function updateChild(
         patch.medicalNotes !== undefined
           ? patch.medicalNotes.trim() || undefined
           : existing.medicalNotes,
+      photoDataUrl:
+        patch.photoDataUrl !== undefined
+          ? patch.photoDataUrl || undefined
+          : existing.photoDataUrl,
       updatedAt: nowIso(),
     };
     await db.children.put(updated);

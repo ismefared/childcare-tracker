@@ -26,18 +26,23 @@ export function MetricCard({ label, value, hint, icon, tone = 'primary', classNa
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[13px] font-medium text-text-secondary">{label}</p>
-          <p className="mt-1.5 text-2xl font-bold leading-tight tracking-tight text-text-primary">
-            {value}
-          </p>
-        </div>
+      <div className="flex items-center gap-3.5">
         {icon ? (
-          <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', toneClasses[tone])}>
+          <span
+            className={cn(
+              'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
+              toneClasses[tone],
+            )}
+          >
             {icon}
           </span>
         ) : null}
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] font-medium text-text-secondary">{label}</p>
+          <p className="mt-0.5 text-[22px] font-bold leading-tight tracking-tight text-text-primary">
+            {value}
+          </p>
+        </div>
       </div>
       {hint ? <div className="mt-2 text-xs leading-relaxed text-text-secondary">{hint}</div> : null}
     </div>

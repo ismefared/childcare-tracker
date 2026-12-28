@@ -90,6 +90,31 @@ describe('children repository', () => {
     );
   });
 
+  it('stores, updates and removes a child profile photo and rejects invalid data', async () => {
+    const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w==';
+    const child = await createChild({
+      name: 'Photo Child',
+      dateOfBirth: '2024-01-15',
+      photoDataUrl: photo,
+    });
+    expect((await getChild(child.id)).photoDataUrl).toBe(photo);
+
+    const replacement = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+    const updated = await updateChild(child.id, { photoDataUrl: replacement });
+    expect(updated.photoDataUrl).toBe(replacement);
+
+    const removed = await updateChild(child.id, { photoDataUrl: null });
+    expect(removed.photoDataUrl).toBeUndefined();
+
+    await expect(
+      createChild({
+        name: 'Bad Photo',
+        dateOfBirth: '2024-01-15',
+        photoDataUrl: 'https://example.com/photo.jpg',
+      }),
+    ).rejects.toThrow();
+  });
+
   it('rejects invalid child input', async () => {
     await expect(createChild({ name: '   ', dateOfBirth: '2024-01-15' })).rejects.toThrow();
     await expect(createChild({ name: 'Test', dateOfBirth: '2999-01-01' })).rejects.toThrow();

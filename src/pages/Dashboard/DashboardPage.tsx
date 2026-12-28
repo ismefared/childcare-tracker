@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   Baby,
   CalendarDays,
+  CheckCircle2,
   FileText,
   Pill,
   Plus,
@@ -20,6 +21,7 @@ import { listGrowthByChild } from '@/database/repositories/growth.repo';
 import { listMedicationRecords } from '@/database/repositories/medication.repo';
 import { listProducts } from '@/database/repositories/products.repo';
 import { useSelectedChild } from '@/app/providers/SelectedChildProvider';
+import { ChildAvatar } from '@/components/children/ChildAvatar';
 import { MetricCard } from '@/components/common/MetricCard';
 import { PageHeader } from '@/components/common/PageHeader';
 import { SectionCard } from '@/components/common/SectionCard';
@@ -147,11 +149,44 @@ export function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow={t('Child health overview')}
         title={t('Dashboard')}
-        description={`${selectedChild.name} · ${age} · ${t('Born')} ${formatDisplayDate(selectedChild.dateOfBirth)}`}
-        actions={
-          <>
+        description={t('Child health overview, growth and medication tracker.')}
+      />
+
+      <section
+        aria-label={t('Selected child overview')}
+        className="rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(37,35,53,0.04)] sm:p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-4">
+            <ChildAvatar
+              name={selectedChild.name}
+              photoDataUrl={selectedChild.photoDataUrl}
+              size="lg"
+              className="shadow-sm ring-2 ring-surface"
+            />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="truncate text-[22px] font-bold tracking-tight text-text-primary">
+                  {selectedChild.name}
+                </h2>
+                <span className="inline-flex items-center gap-1 rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t('Active')}
+                </span>
+                <Link
+                  to="/children"
+                  className="text-xs font-semibold text-primary underline-offset-2 hover:underline"
+                >
+                  {t('View profile')}
+                </Link>
+              </div>
+              <p className="mt-1 text-sm text-text-secondary">
+                {age} · {t('Born')} {formatDisplayDate(selectedChild.dateOfBirth)} · {t(genderKey)}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             <Link to="/growth" className={buttonClasses({ variant: 'outline', size: 'md' })}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               {t('Add measurement')}
@@ -160,39 +195,7 @@ export function DashboardPage() {
               <Pill className="h-4 w-4" aria-hidden="true" />
               {t('Dosage calculator')}
             </Link>
-          </>
-        }
-      />
-
-      <section
-        aria-label={t('Selected child overview')}
-        className="relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-primary-50 via-surface to-surface p-5 dark:from-primary-50 dark:via-surface dark:to-surface sm:p-6"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-4">
-            <div
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary text-2xl font-bold text-primary-contrast shadow-sm"
-              aria-hidden="true"
-            >
-              {selectedChild.name.slice(0, 1).toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate text-[22px] font-bold tracking-tight text-text-primary">
-                  {selectedChild.name}
-                </h2>
-                <span className="rounded-full bg-primary-100 px-2.5 py-1 text-xs font-semibold text-primary-dark dark:text-primary">
-                  {t('Selected child')}
-                </span>
-              </div>
-              <p className="mt-1 text-sm text-text-secondary">
-                {age} · {t('Born')} {formatDisplayDate(selectedChild.dateOfBirth)} · {t(genderKey)}
-              </p>
-            </div>
           </div>
-          <Link to="/children" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
-            {t('View profile')}
-          </Link>
         </div>
         {(selectedChild.allergies.length > 0 || selectedChild.medicalConditions.length > 0) && (
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
@@ -244,7 +247,7 @@ export function DashboardPage() {
             )
           }
           icon={<TrendingUp className="h-5 w-5" aria-hidden="true" />}
-          tone="neutral"
+          tone="primary"
         />
       </section>
 

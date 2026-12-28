@@ -611,4 +611,17 @@ export const msPhrases: Record<string, string> = {
   '{{medication}} dosage calculator': 'Kalkulator dos {{medication}}',
   '{{shown}} of {{total}} record(s) shown, sorted newest to oldest.': '{{shown}} daripada {{total}} rekod dipaparkan, disusun terbaharu ke tertua.',
   '{{years}} yr {{months}} mo {{days}} d ({{exact}} months)': '{{years}} thn {{months}} bln {{days}} h ({{exact}} bulan)',
+  // Child photo phrases
+  'Child health overview, growth and medication tracker.': 'Ringkasan kesihatan anak, pertumbuhan dan ubat.',
+  'Child photo': 'Foto anak',
+  'Upload photo': 'Muat naik foto',
+  'Change photo': 'Tukar foto',
+  'Remove photo': 'Buang foto',
+  'Upload child photo': 'Muat naik foto anak',
+  'Photo is optional. It is resized and stored only on this device.': 'Foto adalah pilihan. Ia dikecilkan dan disimpan pada peranti ini sahaja.',
+  'Photo must be a JPG, PNG or WebP image.': 'Foto mesti dalam format JPG, PNG atau WebP.',
+  'Photo must be 5 MB or smaller.': 'Saiz foto mesti 5 MB atau kurang.',
+  'Photo could not be processed. Please try another image.': 'Foto tidak dapat diproses. Sila cuba imej lain.',
+  'Processing…': 'Memproses…',
+  'Child photo data is invalid.': 'Data foto anak tidak sah.',
 };

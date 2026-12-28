@@ -49,6 +49,11 @@ const childSchema = z.object({
   allergies: z.array(z.string()),
   medicalConditions: z.array(z.string()),
   medicalNotes: z.string().optional(),
+  photoDataUrl: z
+    .string()
+    .max(800_000)
+    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/)
+    .optional(),
   archived: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),
