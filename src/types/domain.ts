@@ -85,6 +85,7 @@ export interface MedicationProduct {
   id: string;
   medicationId: CanonicalIngredient;
   brandName?: string;
+  registrationNumber?: string; // e.g. NPRA/KKM MAL number from the product label
   activeIngredient: CanonicalIngredient;
   formulation: Formulation;
   concentrationMg: number;
@@ -206,7 +207,7 @@ export interface AuditEvent {
 }
 
 export const APP_NAME = 'ChildCare Growth & Medication Tracker';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '2.0.0';
 export const DB_SCHEMA_VERSION = 1;
 
 export interface BackupData {

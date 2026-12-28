@@ -3,10 +3,11 @@
 ## Current verification status
 
 **No clinical configuration is ACTIVE in a fresh installation.** The application ships with zero
-active configurations and no dosing values. All three medication calculators (paracetamol,
-ibuprofen, cetirizine) remain disabled until you create a product, enter a clinical configuration
-from a reliable source, verify it and activate it in **Settings → Clinical Configuration
-Management**.
+ACTIVE configurations. The bundled Malaysian catalogue contains 99 curated **DRAFT**
+configurations (one per product) transcribed from NPRA QUEST3+ leaflets and source-verified
+online, but DRAFT configurations cannot calculate. All three medication calculators (paracetamol,
+ibuprofen, cetirizine) remain disabled until a human verifies and activates a configuration in
+**Settings → Clinical Configuration Management**.
 
 No generic formula is substituted. The repository's test fixtures (`tests/fixtures/`) contain
 invented values marked `SYNTHETIC_TEST_ONLY`; they are never imported into application source or
@@ -86,10 +87,13 @@ A configuration can be saved as `DRAFT` if its fields are structurally valid. Ve
 
 Activation (`VERIFIED → ACTIVE`) additionally requires:
 
-- a maximum daily dose (absolute or per kg);
-- for `MG_PER_KG`: a maximum single dose (absolute or per kg);
-- at least one of minimum interval or maximum administrations per window;
-- weight-based limits only with weight-based rules;
+- for calculable rules (`MG_PER_KG`, `WEIGHT_BAND`, `AGE_BAND`, `FIXED`):
+  - a maximum daily dose (absolute or per kg);
+  - for `MG_PER_KG`: a maximum single dose (absolute or per kg);
+  - a minimum interval or maximum administrations per day;
+  - weight-based limits only on weight-based rules.
+- `PRESCRIBED_ONLY` never calculates, so it may be activated after verification without numeric
+  dose/frequency limits; the calculator always returns `PRESCRIBED_ONLY`.
 - the cetirizine guard when applicable.
 
 Activating one configuration retires the previous ACTIVE configuration for the same product in a

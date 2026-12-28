@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 import { SelectedChildProvider } from '@/app/providers/SelectedChildProvider';
 import { ThemeProvider } from '@/app/providers/ThemeProvider';
+import { I18nProvider } from '@/i18n';
 import { AppRoutes } from '@/app/router';
 import { db } from '@/database/db';
 import { createChild } from '@/database/repositories/children.repo';
@@ -12,11 +13,13 @@ import { clearAllData } from '@/services/backup.service';
 function renderApp(initialPath = '/') {
   return render(
     <ThemeProvider>
-      <SelectedChildProvider>
+      <I18nProvider>
+        <SelectedChildProvider>
         <MemoryRouter initialEntries={[initialPath]}>
           <AppRoutes />
         </MemoryRouter>
-      </SelectedChildProvider>
+        </SelectedChildProvider>
+      </I18nProvider>
     </ThemeProvider>,
   );
 }

@@ -1,6 +1,6 @@
 {
   "name": "childcare-tracker",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "ChildCare Growth & Medication Tracker - local-first personal PWA",
   "type": "module",

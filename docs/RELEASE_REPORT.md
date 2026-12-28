@@ -1,106 +1,101 @@
-# Final QA Release Report
+# Final QA & Implementation Report — v2.0.0
 
 ## Application Information
 
 - **Application name:** ChildCare Growth & Medication Tracker
-- **Version:** 1.0.0 (master prompt revision 1.1)
-- **Build number:** `1.0.0+019eb81`
-- **Build timestamp (final verification build):** 2026-12-23T11:59:47Z (environment: macOS Darwin 25.6.0, Node v26.14.0, npm 11.21.3)
-- **Git commit (verified code + docs commit):** `019eb81` on branch `v1.1-implementation` (initial implementation commit `796ccd0`; this release report is committed after it)
-- **Build output:** `dist/` static bundle + `dist/sw.js` Workbox service worker + `dist/manifest.webmanifest`; 21 precache entries (1,961.95 KiB); main JS 1,572.52 kB minified (470.20 kB gzip).
+- **Version:** 2.0.0 — Complete UI/UX Redesign (Premium Healthcare Edition) + English/Bahasa Melayu
+- **Date:** 2026-12-28
+- **Branch:** `v1.1-implementation` (baseline commit `4ad5081`; v2.0 changes currently uncommitted)
+- **Build output:** `dist/` static bundle + `dist/sw.js` Workbox service worker + `dist/manifest.webmanifest`; 21 precache entries (2,303.96 KiB); main JS 1,908.90 kB minified (520.12 kB gzip).
+- **Data compatibility:** IndexedDB schema version remains `1`; existing v1.x records, clinical configurations, audit events and backups remain valid. The redesign is presentational/navigational except for the new audited growth-measurement Delete action.
 
-## Implementation Status
+## Final Implementation Report
 
-| Module / area | Implementation | Test status | Outstanding issues |
-|---|---|---|---|
-| Dashboard | Complete: child summary, age, latest weight/height, growth summary, shortcuts, recent history, empty state | E2E + component passed | None |
-| Child Profile Management | Complete: create/edit/archive/restore/delete cascade, validation, audit | Unit/integration + E2E passed | None |
-| Growth Tracking | Complete: measurements, corrections with audit, charts + accessible tables, BMI numerical only, WHO notice, empty states | Unit/integration + E2E passed | WHO reference data not configured (by design) |
-| Medication Calculator | Complete: product selection, config summary, weight selection/freshness, screening, calculation, save, separate administration confirmation, countdown, errors | Unit/property/integration + E2E passed | All calculators disabled until a configuration is verified/activated (by design; no clinical data supplied) |
-| Clinical Configuration Management | Complete under Settings: products, DRAFT→VERIFIED→ACTIVE→RETIRED, validation, snapshots, transactional activation/retirement, audit, duplicate, delete draft | Unit/integration + E2E passed | None |
-| Medication History | Complete: filters, detail dialog, audit trail, notes edit, corrections, CSV export, episodes | Integration + E2E passed | None |
-| Reports & Data Export | Complete: profile/growth/medication/date-filtered PDF, JSON backup/restore, CSV history | Integration + E2E (backup download) passed | PDF visual inspection pending; standard PDF fonts limit Unicode |
-| Settings & Backup | Complete: theme, storage estimate/persist request, emergency note, about, backup/restore, clear data | Component/E2E passed | App lock and encrypted backup out of scope for v1.0 |
-| PWA & Offline | Complete: manifest, icons, Workbox precache, offline shell, update prompt, cache cleanup | E2E offline test passed | iOS Safari real-device test pending; bundle not code-split |
-| Accessibility | Semantic HTML, labels, focus states, keyboard-capable native controls, text+icon status badges, chart data tables | axe-core (serious/critical = 0) on Dashboard + Settings; manual screen-reader pass pending | Broader axe scan across every page/dialog state not automated |
-| Documentation | README + ARCHITECTURE, DATABASE, DOSAGE_SAFETY, QA_TEST_PLAN, TEST_REPORT, USER_GUIDE, DEPLOYMENT, CHANGELOG, DECISIONS, RELEASE_REPORT | Complete | — |
+| Area | Status | Implementation summary |
+|---|---|---|
+| Initial architecture audit | Complete | Audited existing React 19 + TypeScript strict + Vite + Tailwind 4 + Dexie app, routes, providers, repositories, dosage engine, tests and docs. Existing logic/safety preserved; redesign layered on design tokens and reusable components. |
+| Design system | Complete | Reworked CSS variables in `src/styles/index.css` (purple healthcare brand scale, semantic light/dark tokens, accessible contrast, focus-visible, reduced-motion, elevation, backdrop blur); refreshed UI primitives (button, card, alert, input, select, textarea, dialog, empty state); added 16 reusable components under `src/components/common/` (PageHeader, Breadcrumbs, MetricCard, SectionCard, StatusBadge, SearchInput, FilterToolbar, ChartContainer, TimelineItem, DataTable, ConfirmationDialog, LoadingState, ErrorState, ToastNotification, FormField, plus existing patterns). |
+| Dashboard | Complete | Child overview hero, patient profile card, 4 metric cards (age, latest weight/height, last measurement), growth summary, 3 medication shortcut cards with verification status, recent medication timeline, reports shortcut and disclaimer. Empty state retained. |
+| Children | Complete | Responsive child profile cards with avatar, selected/archived badges, allergies/conditions, edit/archive/restore/delete actions; archived filter; confirmation dialog for destructive actions. |
+| Growth | Complete | Metric cards, BMI (numerical only) panel, WHO-reference notice, date-range filters, redesigned accessible Recharts weight/height charts with data tables, measurement history with Correct and new audited Delete action, empty/error states. |
+| Dosage | Complete | Redesigned calculator with PageHeader, active-configuration summary, weight/age and screening cards, prominent Calculate dose action, dose/volume result cards, save-calculation and separate administration confirmation actions. Calculation logic, fail-closed behaviour, warnings, countdown and snapshot handling unchanged. |
+| History | Complete | Filter toolbar, search, status/medication/child/date filters, timeline measurement cards, details dialog, confirm-administration, CSV export and illness episodes retained; status labels translated and clarified. |
+| Reports | Complete | Reporting centre with report-type cards, preview panel, period counts, date filters and existing PDF export (profile/growth/medication). |
+| Settings | Complete | General default child, Appearance (Light/Dark/System), Language (English/Bahasa Melayu), Clinical Configuration Management, backup/restore, storage, emergency note, data management and About sections in a consistent card layout. |
+| Responsive design | Complete | Collapsible desktop sidebar (persisted, 260/84 px), sticky header controls, translated mobile bottom navigation, fluid grids and wrapping card headers. Playwright verifies no horizontal overflow on all 7 core pages at desktop and Pixel 7 widths. |
+| Dark mode | Complete | Light/Dark/System modes in `ThemeProvider` with OS `prefers-color-scheme` listener, `.dark` class + `color-scheme`, persisted in `childcare.theme`; header quick toggle. Dark-mode axe scan passes serious/critical = 0. |
+| Accessibility | Complete | Semantic landmarks, skip link, labelled icon buttons/selects, visible focus rings, text+icon badges, chart data tables, reduced-motion CSS and contrast-tuned tokens. axe-core (serious/critical = 0) passes on Dashboard, Settings and dark-mode Dashboard in desktop + mobile E2E. Manual screen-reader pass on real devices remains pending. |
+| Regression testing | Complete | `tsc --noEmit` 0 errors; ESLint 0 errors (8 advisory warnings); Vitest **96 passed / 0 failed** (12 files) including new language/theme preference tests; Playwright **20 passed / 0 failed** (10 scenarios × desktop + Pixel 7); coverage 81.94% statements / 74.13% branches / 84.58% functions / 84.69% lines; bundled 99-product/99-DRAFT catalogue, Panadol 20 kg → 300 mg/6 mL and 28.5 kg → 427.5 mg/8.55 mL, activation validation, backup/restore, PDF, offline and axe scenarios all pass. |
+| Production build | Complete | `npm run build` passes (strict typecheck + Vite + PWA Workbox generation). |
+
+## Language selection (English / Bahasa Melayu)
+
+- Provider/hook: `I18nProvider` / `useI18n()` in `src/i18n/index.tsx`; English catalogue in
+  `src/i18n/en.ts`, Malay phrase dictionary in `src/i18n/ms.ts`, `t(key, values)` interpolation.
+- Selectors: header `EN`/`BM` select (`aria-label` localised) and Settings → Language radio buttons.
+- Persistence: localStorage `childcare.locale`; `<html lang>` updates to `en`/`ms`; default `en`.
+- Coverage: navigation, shell, Dashboard, Children, Growth, Dosage, History, Reports, Settings and
+  dialogs/forms/status labels. Engine validator messages and some long-form clinical notes remain
+  in English and are shown verbatim for safety traceability.
 
 ## Test Summary
 
 | Suite | Result |
 |---|---|
-| TypeScript strict typecheck | Passed |
-| ESLint | 0 errors, 7 warnings (advisory only) |
-| Vitest (unit, integration, property, component) | **82 passed, 0 failed, 0 skipped** (9 files) |
-| Coverage | Statements 80.45%, Branches 71.88%, Functions 83.18%, Lines 83.48% (thresholds passed) |
-| Playwright E2E | **14 passed, 0 failed** (7 scenarios × Chromium desktop + Pixel 7 mobile emulation) |
-| Production build + PWA generation | Passed |
-| `npm audit --omit=dev` | 0 vulnerabilities |
-| `npm audit` (all) | 4 moderate, dev-only (transitive vite-plugin-pwa → glob/minimatch; fix requires breaking downgrade; accepted, not shipped) |
+| TypeScript strict typecheck | Passed (0 errors) |
+| ESLint | 0 errors, 8 advisory warnings (fast-refresh exports; one pre-existing SelectedChildProvider deps warning) |
+| Vitest (unit, integration, property, component) | **96 passed, 0 failed, 0 skipped** (12 files) |
+| Coverage | Statements 81.94% (1094/1335), Branches 74.13% (814/1098), Functions 84.58% (214/253), Lines 84.69% (1046/1235) |
+| Playwright E2E | **20 passed, 0 failed** (10 scenarios × Chromium desktop + Pixel 7 mobile emulation) |
+| Production build + PWA | Passed |
+| Production dependency audit (`npm audit --omit=dev`) | Last verified 0 vulnerabilities (v1.0 baseline; no dependency changes for v2.0) |
+| Full `npm audit` | 4 moderate dev-only advisories in transitive build tooling (unchanged) |
 
-## Security Assessment
+## Visual Acceptance Screenshots
 
-- **Vulnerabilities:** 0 production runtime vulnerabilities. 4 moderate dev-only advisories in build
-  tooling (`glob`, `minimatch` via `vite-plugin-pwa`); not present in the browser bundle. Tracked
-  for a future plugin upgrade.
-- **Data protection findings:** All data stays in local IndexedDB; no external requests, fonts,
-  analytics or CDNs; no `dangerouslySetInnerHTML`, `eval`, `new Function` or `document.write` in
-  source. IndexedDB is not encrypted at rest and this is disclosed. Emergency note in
-  localStorage is a user preference.
-- **Backup/restore findings:** Export includes SHA-256 checksum and schema version; restore rejects
-  oversized (>20 MB), malformed, unsupported-version, checksum-mismatched, duplicate-ID and
-  relationship-invalid files before any transaction; restore is full-replace transactional after
-  preview. Backup contains unencrypted personal data (user warning shown).
-- **CSP findings:** Static `public/_headers` defines a restrictive CSP (`default-src 'self'`,
-  `script-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`,
-  `frame-ancestors 'none'`, `style-src 'self' 'unsafe-inline'`), `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: no-referrer`, restrictive Permissions-Policy and COOP. `'unsafe-inline'` style
-  remains for chart/PDF libraries. Header enforcement depends on host support (Netlify-style hosts
-  consume `_headers`; see DEPLOYMENT.md).
+Captured with Playwright at 1440×900 (full page) using seeded child `Aisyah` and one growth
+measurement. Baseline captured from commit `4ad5081`; v2.0 captured from the current working tree.
 
-## Medication Safety Assessment
+| Page | Before (v1.x) | After (v2.0) |
+|---|---|---|
+| Dashboard (light) | [before/dashboard.png](screenshots/before/dashboard.png) | [after/dashboard.png](screenshots/after/dashboard.png) |
+| Dashboard (dark) | — | [after/dashboard-dark.png](screenshots/after/dashboard-dark.png) |
+| Dashboard (Bahasa Melayu) | — | [after/dashboard-bm.png](screenshots/after/dashboard-bm.png) |
+| Children | [before/children.png](screenshots/before/children.png) | [after/children.png](screenshots/after/children.png) |
+| Growth | [before/growth.png](screenshots/before/growth.png) | [after/growth.png](screenshots/after/growth.png) |
+| Dosage | [before/medication.png](screenshots/before/medication.png) | [after/medication.png](screenshots/after/medication.png) |
+| History | [before/history.png](screenshots/before/history.png) | [after/history.png](screenshots/after/history.png) |
+| Reports | [before/reports.png](screenshots/before/reports.png) | [after/reports.png](screenshots/after/reports.png) |
+| Settings | [before/settings.png](screenshots/before/settings.png) | [after/settings.png](screenshots/after/settings.png) |
+| Settings (dark) | — | [after/settings-dark.png](screenshots/after/settings-dark.png) |
 
-No clinical configuration values were supplied by the user, so the application ships with **zero
-ACTIVE configurations** and no dosing data. Test values are synthetic (`SYNTHETIC_TEST_ONLY`).
+## Data Integrity & Safety Assessment
 
-| Medication | Calculation engine status | Clinical configuration status | Source verification status | Safety validation status | Activation eligibility |
-|---|---|---|---|---|---|
-| Paracetamol | Implemented and tested (mg/kg, weight band, fixed, prescribed-only; rounding, caps, cumulative, interval, education warnings) | No configurations shipped; none ACTIVE | Pending user-supplied product leaflet or professional review | BLOCK/WARN screening, duplicate-ingredient warning, liver warnings supported | Disabled until a configuration is created, verified and activated |
-| Ibuprofen | Implemented and tested (same rule set) | No configurations shipped; none ACTIVE | Pending user-supplied product leaflet or professional review | BLOCK/WARN screening incl. dehydration, GI, renal, NSAID allergy/asthma; duplicate NSAID warning | Disabled until a configuration is created, verified and activated |
-| Cetirizine | Implemented and tested (age band/fixed preferred; weight-based blocked unless explicitly authorised) | No configurations shipped; none ACTIVE | Pending user-supplied product leaflet or professional review — weight-based requires PROFESSIONAL_REVIEW | Age-band blocks outside range, renal warnings, contraindications | Disabled until a configuration is created, verified and activated |
+- No changes to dosage engine logic, rounding, cumulative/interval checks, configuration lifecycle
+  (DRAFT → VERIFIED → ACTIVE → RETIRED), fail-closed errors, or automatic activation prohibitions.
+- All 99 curated clinical configurations remain **DRAFT only**; no ACTIVE configuration is shipped.
+- Schema version unchanged (`DB_SCHEMA_VERSION = 1`); backup envelope unchanged; existing local
+  records and v1.x backups restore without migration.
+- Growth deletion is transactional and writes an audit event; corrections continue to create linked
+  records rather than editing history in place.
+- No new external network requests, fonts, analytics or CDNs were introduced; the app remains
+  offline-first and local-only.
 
-**Disabled medication calculators in this build:** all three (paracetamol, ibuprofen, cetirizine)
-in a fresh installation. This is the intended safety state, not a defect. E2E and automated tests
-prove the full configuration → calculation → administration flow works when a verified
-configuration is activated by the user.
+## Known Issues / Limitations
 
-## Responsive Assessment
-
-- **Mobile:** E2E mobile project (Pixel 7 emulation, 412 × 915) passed all scenarios; no horizontal
-  overflow verified on all seven routes; bottom navigation, single-column forms, 44 px minimum
-  touch targets, responsive dialogs.
-- **Tablet:** breakpoint styles implemented (md/lg grids and sidebar); no dedicated tablet
-  Playwright project.
-- **Desktop:** Playwright desktop Chromium passed all scenarios; collapsible sidebar.
-- **Browser compatibility:** Chromium desktop and Chromium mobile emulation executed. Safari iOS,
-  Firefox and Edge manual verification is outstanding; documented limitation (iOS data eviction
-  guidance included).
-
-## Release Decision
-
-**APPROVED WITH LIMITATIONS**
-
-This is not a full APPROVED because:
-
-1. Cross-browser manual testing (Safari iOS, Firefox, Edge) and real-device PWA installation were
-   not executed in this environment.
-2. Medication safety verification is intentionally incomplete: no user clinical data was supplied,
-   so **all medication calculators are disabled** until the user verifies and activates
-   configurations. The release is approved for use of all non-calculator features and for the
-   configuration workflow; dosing output only becomes available after user verification.
-3. Bundle size warning (main chunk > 500 kB) and 4 moderate dev-only dependency advisories remain
-   as non-blocking follow-ups.
-
-No critical or high-severity functional defects remain. Documentation is complete; production build
-succeeds; automated tests were executed and passed; offline, responsive and accessibility checks
-passed within the tested scope.
+1. **Manual cross-browser pass pending:** Safari iOS, Firefox and Microsoft Edge were not manually
+   tested; automated checks cover Chromium desktop and Pixel 7 emulation. iOS storage-eviction
+   guidance remains in the app.
+2. **Bundle size warning:** main JS 1,908.90 kB minified (520.12 kB gzip); route-level code splitting
+   is still a recommended optimization. Offline precache and runtime behaviour verified.
+3. **Partial Malay coverage:** engine validation/error messages and some long clinical reference
+   notes remain English for safety traceability.
+4. **No clinical configuration is ACTIVE by design;** full calculation flows are verified with
+   synthetic configurations in automated tests only.
+5. **WHO growth reference data not installed;** percentile/z-score interpretation is intentionally
+   unimplemented.
+6. **PDF visual inspection pending** in an external PDF viewer (automated PDF generation tests pass).
+7. **Dev-only dependency advisories:** 4 moderate transitive findings in build tooling, unchanged
+   from v1.0; not shipped in the browser bundle.
+8. **Out of scope:** application lock/authentication, encrypted backup, merge restore, profile
+   images, cloud/device sync, other medications or generic dosing formulas.

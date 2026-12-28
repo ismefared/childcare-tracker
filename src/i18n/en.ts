@@ -2,6 +2,8 @@ export const en = {
   app: {
     name: 'ChildCare Growth & Medication Tracker',
     shortName: 'ChildCare Tracker',
+    tagline: 'Local-first child health records',
+    localOnly: 'Local-first records',
   },
   nav: {
     dashboard: 'Home',
@@ -27,13 +29,25 @@ export const en = {
     download: 'Download',
     print: 'Generate PDF',
     retry: 'Try again',
+    showArchived: 'Show archived',
+    language: 'Language',
+    theme: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    system: 'System',
+    collapse: 'Collapse',
+    expand: 'Expand',
+    selectedChild: 'Selected child',
   },
   a11y: {
     skipToContent: 'Skip to main content',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
     toggleTheme: 'Toggle colour theme',
+    primaryNav: 'Primary',
+    mobileNav: 'Primary mobile navigation',
+    selectLanguage: 'Select language',
   },
-} as const;
+};
 
 export type TranslationCatalog = typeof en;

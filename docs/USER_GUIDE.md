@@ -73,6 +73,90 @@ Important rules:
 - Only DRAFT configurations can be deleted; a configuration referenced by medication records cannot
   be deleted.
 
+### Bundled Malaysian catalogue
+
+On first run — and whenever the bundled catalogue content changes — the app automatically imports
+`catalogues/ubat_kanak_kanak_malaysia.json` (99 Malaysian oral-liquid products: paracetamol,
+ibuprofen and cetirizine) together with **99 curated DRAFT clinical configurations — one per
+product**. Everything is imported as **DRAFT only** — nothing is verified or activated. You can
+re-run it any time with the **Bundled catalogue** button in Settings → Clinical Configuration
+Management; existing products and identical drafts are skipped, and a newer draft version replaces
+an older unverified draft from the same leaflet reference.
+
+Every product now has a configuration to review:
+- Paracetamol products: 15 mg/kg per dose (Omni Calculator method), max single 15 mg/kg, max daily
+  60 mg/kg, max 4 doses/24 h, with per-leaflet age limits, interval (4 h or 6 h) and adult caps.
+- Ibuprofen products: age-band fixed doses from the leaflet (Nurofen 200 mg/5 mL uses weight
+  bands 20–<30 kg and 30–<40 kg).
+- Cetirizine products: age-band fixed doses from the leaflet (or fixed 10 mg once daily for
+  ≥6 years), daily maximum 10 mg.
+- YSP Ibuprofen Suspension and Ceritec Syrup: **Prescribed only** (their leaflets have no numeric
+  dose table); they cannot calculate and direct you to the prescriber.
+
+To use any product: search its name in Clinical Configuration Management, open the DRAFT, read
+the leaflet citation and interpretation notes, check the values and the `measurementIncrementMl`
+placeholder (0.01 ml) against the leaflet and your measuring device, then click **Verify** →
+**Activate**. The app refuses to calculate for a DRAFT. `catalogues/source_verification.json`
+records the online NPRA QUEST3+ verification for all 99 leaflet URLs (98 text-confirmed; one
+scanned PDF requires visual check).
+
+### Importing a product catalogue (JSON)
+
+To add several products at once, use **Settings → Clinical Configuration Management → Import
+catalogue**. Download **Catalogue template** first to see the format. A generated catalogue of 99
+Malaysian oral-liquid products (from the supplied NPRA/KKM dataset) is available at
+`catalogues/ubat_kanak_kanak_malaysia.json`; see `catalogues/README.md` for the exclusions and
+cautions (99 products and 99 DRAFT configurations, `measurementIncrementMl` placeholder 0.01 ml
+to verify):
+
+```json
+{
+  "format": "childcare-product-catalogue",
+  "version": 1,
+  "notes": "Optional notes",
+  "products": [
+    {
+      "medicationId": "PARACETAMOL",
+      "brandName": "Brand from carton",
+      "registrationNumber": "MAL... from carton",
+      "formulation": "ORAL_SUSPENSION",
+      "concentrationMg": 120,
+      "concentrationVolumeMl": 5,
+      "measurementIncrementMl": 0.01
+    }
+  ],
+  "draftConfigs": [
+    {
+      "productIndex": 0,
+      "doseRule": { "type": "FIXED", "doseMg": 5 },
+      "cumulativeWindow": "ROLLING_24H",
+      "maximumDailyDoseMg": 20,
+      "minimumIntervalHours": 6,
+      "contraindications": [],
+      "clinicalReference": "Product leaflet title",
+      "referenceVersion": "edition/date"
+    }
+  ]
+}
+```
+
+Rules:
+
+- `products` is required (at least one). `draftConfigs` is optional and may be omitted.
+- `productIndex` refers to the zero-based position in `products` in the same file.
+- The file must be valid JSON, at most 1 MB, with format `childcare-product-catalogue` and version
+  `1`. Invalid products or configurations are skipped and listed after import; valid entries are
+  still imported.
+- Products already present with the same KKM registration number (or identical medication,
+  formulation, brand name, concentration and increment) are skipped and reused.
+- **Configurations are always imported as DRAFT.** They are never verified or activated
+  automatically; the product catalogue preview states this before import. You must still open
+  **Verify** and **Activate** for each configuration after checking the values against the official
+  product leaflet or with a healthcare professional.
+- The optional registration number field accepts the MAL number printed on the carton. Verify it
+  against the official NPRA/KKM product record; the app does not validate registration numbers
+  online.
+
 ## Medication calculator
 
 1. Open **Dosage** and select the exact product you are using (only products with an ACTIVE
@@ -126,7 +210,11 @@ an optional local emergency note in Settings; it is shown with the guidance.
 
 ## Settings and backup
 
-- **Appearance:** light/dark theme. The header also has a theme toggle.
+- **Appearance:** choose **Light**, **Dark** or **System**. System follows your device's colour
+  scheme. The header also has a quick theme toggle; the choice is saved on this device.
+- **Language:** choose **English** or **Bahasa Melayu** in Settings or from the `EN`/`BM` selector
+  in the header. Navigation, pages, dialogs and status labels update immediately and the choice is
+  saved on this device. Clinical values and user-entered records are not translated.
 - **Backup:** **Export JSON backup** downloads a checksummed file containing all tables, app
   version and schema version. Store it securely; it is unencrypted and contains personal data.
 - **Restore:** select a backup file. The app validates size, JSON, schema version, checksum, data

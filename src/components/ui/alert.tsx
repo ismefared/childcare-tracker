@@ -5,10 +5,10 @@ import { cn } from '@/utils/cn';
 type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
 
 const styles: Record<AlertVariant, string> = {
-  info: 'border-border bg-surface-muted text-text-primary',
-  success: 'border-success/40 bg-success-bg text-text-primary',
-  warning: 'border-warning/40 bg-warning-bg text-text-primary',
-  danger: 'border-danger/40 bg-danger-bg text-text-primary',
+  info: 'border-info/30 bg-info-bg text-text-primary',
+  success: 'border-success/30 bg-success-bg text-text-primary',
+  warning: 'border-warning/30 bg-warning-bg text-text-primary',
+  danger: 'border-danger/30 bg-danger-bg text-text-primary',
 };
 
 function Icon({ variant }: { variant: AlertVariant }) {
@@ -16,7 +16,7 @@ function Icon({ variant }: { variant: AlertVariant }) {
   if (variant === 'success') return <CheckCircle2 className={cn(className, 'text-success')} aria-hidden="true" />;
   if (variant === 'warning') return <AlertTriangle className={cn(className, 'text-warning')} aria-hidden="true" />;
   if (variant === 'danger') return <ShieldAlert className={cn(className, 'text-danger')} aria-hidden="true" />;
-  return <Info className={cn(className, 'text-primary')} aria-hidden="true" />;
+  return <Info className={cn(className, 'text-info')} aria-hidden="true" />;
 }
 
 export interface AlertProps extends ComponentPropsWithRef<'div'> {
@@ -36,7 +36,7 @@ export function Alert({
   return (
     <div
       role={variant === 'danger' ? 'alert' : 'status'}
-      className={cn('flex items-start gap-3 rounded-xl border p-3 text-sm', styles[variant], className)}
+      className={cn('flex items-start gap-3 rounded-xl border p-3.5 text-sm', styles[variant], className)}
       {...props}
     >
       {icon ?? <Icon variant={variant} />}

@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useI18n } from '@/i18n';
 import { Select } from '@/components/ui/select';
 
 export interface ProductFormDialogProps {
@@ -35,10 +36,14 @@ export function ProductFormDialog({
   product,
   onSaved,
 }: ProductFormDialogProps) {
+  const { t } = useI18n();
   const [medicationId, setMedicationId] = useState<CanonicalIngredient>(
     product?.medicationId ?? 'PARACETAMOL',
   );
   const [brandName, setBrandName] = useState(product?.brandName ?? '');
+  const [registrationNumber, setRegistrationNumber] = useState(
+    product?.registrationNumber ?? '',
+  );
   const [formulation, setFormulation] = useState<Formulation>(
     product?.formulation ?? 'ORAL_SUSPENSION',
   );
@@ -67,6 +72,7 @@ export function ProductFormDialog({
     try {
       const payload = {
         brandName: brandName.trim() || undefined,
+        registrationNumber: registrationNumber.trim() || undefined,
         formulation,
         concentrationMg: mg,
         concentrationVolumeMl: volume,
@@ -88,15 +94,15 @@ export function ProductFormDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={product ? 'Edit medication product' : 'Add medication product'}
-      description="Enter the exact product details from its label and leaflet. These values are snapshotted into each configuration when it is created."
+      title={product ? t('Edit medication product') : t('Add medication product')}
+      description={t('Enter the exact product details from its label and leaflet. These values are snapshotted into each configuration when it is created.')}
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={busy}>
-            {busy ? 'Saving…' : 'Save product'}
+            {busy ? t('Saving…') : t('Save product')}
           </Button>
         </>
       }
@@ -106,7 +112,7 @@ export function ProductFormDialog({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="product-medication">Medication</Label>
+            <Label htmlFor="product-medication">{t('Medication')}</Label>
             <Select
               id="product-medication"
               value={medicationId}
@@ -115,29 +121,44 @@ export function ProductFormDialog({
             >
               {CANONICAL_INGREDIENTS.map((item) => (
                 <option key={item} value={item}>
-                  {MEDICATION_LABELS[item]}
+                  {t(MEDICATION_LABELS[item])}
                 </option>
               ))}
             </Select>
             {product ? (
               <p className="text-xs text-text-secondary">
-                Medication cannot be changed on an existing product.
+                {t('Medication cannot be changed on an existing product.')}
               </p>
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="product-brand">Brand name (optional)</Label>
+            <Label htmlFor="product-brand">{t('Brand name (optional)')}</Label>
             <Input
               id="product-brand"
               value={brandName}
               onChange={(event) => setBrandName(event.target.value)}
-              placeholder="As printed on the label"
+              placeholder={t('As printed on the label')}
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="product-formulation">Formulation</Label>
+          <Label htmlFor="product-registration">
+            {t('KKM registration number (MAL, optional)')}
+          </Label>
+          <Input
+            id="product-registration"
+            value={registrationNumber}
+            onChange={(event) => setRegistrationNumber(event.target.value)}
+            placeholder={t('Copy exactly from the product carton, e.g. MALxxxxxxxxxAC')}
+          />
+          <p className="text-xs text-text-secondary">
+            {t('Verify the registration number and product details against the official NPRA/KKM product record or the carton before relying on them.')}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="product-formulation">{t('Formulation')}</Label>
           <Select
             id="product-formulation"
             value={formulation}
@@ -145,7 +166,7 @@ export function ProductFormDialog({
           >
             {FORMULATIONS.map((item) => (
               <option key={item} value={item}>
-                {FORMULATION_LABELS[item]}
+                {t(FORMULATION_LABELS[item])}
               </option>
             ))}
           </Select>
@@ -153,7 +174,7 @@ export function ProductFormDialog({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="product-mg">Concentration (mg per volume)</Label>
+            <Label htmlFor="product-mg">{t('Concentration (mg per volume)')}</Label>
             <Input
               id="product-mg"
               type="number"
@@ -161,11 +182,11 @@ export function ProductFormDialog({
               step="0.01"
               value={concentrationMg}
               onChange={(event) => setConcentrationMg(event.target.value)}
-              placeholder="e.g. 120"
+              placeholder={t('e.g. 120')}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="product-volume">Per volume (ml)</Label>
+            <Label htmlFor="product-volume">{t('Per volume (ml)')}</Label>
             <Input
               id="product-volume"
               type="number"
@@ -173,13 +194,13 @@ export function ProductFormDialog({
               step="0.01"
               value={concentrationVolumeMl}
               onChange={(event) => setConcentrationVolumeMl(event.target.value)}
-              placeholder="e.g. 5"
+              placeholder={t('e.g. 5')}
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="product-increment">Measurement increment (ml)</Label>
+          <Label htmlFor="product-increment">{t('Measurement increment (ml)')}</Label>
           <Input
             id="product-increment"
             type="number"
@@ -187,10 +208,10 @@ export function ProductFormDialog({
             step="0.01"
             value={measurementIncrementMl}
             onChange={(event) => setMeasurementIncrementMl(event.target.value)}
-            placeholder="e.g. 0.25 for a 0.25 ml syringe increment"
+            placeholder={t('e.g. 0.25 for a 0.25 ml syringe increment')}
           />
           <p className="text-xs text-text-secondary">
-            The rounding policy floors the calculated volume to this increment and never rounds up.
+            {t('The rounding policy floors the calculated volume to this increment and never rounds up.')}
           </p>
         </div>
       </div>

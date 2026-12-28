@@ -7,11 +7,13 @@ import { listGrowthByChild } from '@/database/repositories/growth.repo';
 import { listProducts } from '@/database/repositories/products.repo';
 import { useSelectedChild } from '@/app/providers/SelectedChildProvider';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SectionCard } from '@/components/common/SectionCard';
+import { MedicationCard } from '@/components/medication/MedicationCard';
 import { AvailabilityBadge } from '@/components/medication/StatusBadge';
 import { Alert } from '@/components/ui/alert';
 import { buttonClasses } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useI18n } from '@/i18n';
 import {
   availabilityMessage,
   getConfigAvailability,
@@ -29,6 +31,7 @@ import { calculateAge, formatAge, formatDisplayDate } from '@/utils/date';
 import { getEmergencyNote } from '@/utils/preferences';
 
 export function MedicationPage() {
+  const { t } = useI18n();
   const { selectedChild } = useSelectedChild();
   const childId = selectedChild?.id ?? '';
   const products = useLiveQuery(() => listProducts(false), [], [] as MedicationProduct[]) ?? [];
@@ -46,14 +49,20 @@ export function MedicationPage() {
   if (!selectedChild) {
     return (
       <div>
-        <PageHeader title="Dosage calculator" description="Select a child to begin." />
+        <PageHeader
+          eyebrow={t('Safety-critical module')}
+          title={t('Dosage calculator')}
+          description={t('Select a child to begin.')}
+        />
         <EmptyState
-          icon={<Syringe className="h-10 w-10" aria-hidden="true" />}
-          title="No child selected"
-          description="Create a child profile first. Dosage calculations require a child profile and an ACTIVE, VERIFIED clinical configuration."
+          icon={<Syringe className="h-7 w-7" aria-hidden="true" />}
+          title={t('No child selected')}
+          description={t(
+            'Create a child profile first. Dosage calculations require a child profile and an ACTIVE, VERIFIED clinical configuration.',
+          )}
           action={
             <Link to="/children" className={buttonClasses()}>
-              Go to children
+              {t('Go to children')}
             </Link>
           }
         />
@@ -65,45 +74,49 @@ export function MedicationPage() {
     try {
       return formatAge(calculateAge(selectedChild.dateOfBirth, new Date()));
     } catch {
-      return 'Age unavailable';
+      return t('Age unavailable');
     }
   })();
+  const emergencyNote = getEmergencyNote();
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <PageHeader
-        title="Dosage calculator"
+        eyebrow={t('Safety-critical module')}
+        title={t('Dosage calculator')}
         description={`${selectedChild.name} · ${ageText}${
           latest
-            ? ` · Latest weight ${latest.weightKg} kg (${formatDisplayDate(latest.measuredAt)})`
-            : ' · No weight measured yet'
+            ? ` · ${t('Latest weight')} ${latest.weightKg} kg (${formatDisplayDate(latest.measuredAt)})`
+            : ` · ${t('No weight measured yet')}`
         }`}
         actions={
-          <Link to="/settings#clinical" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
+          <Link to="/settings#clinical" className={buttonClasses({ variant: 'outline', size: 'md' })}>
             <Settings2 className="h-4 w-4" aria-hidden="true" />
-            Clinical configurations
+            {t('Clinical configurations')}
           </Link>
         }
       />
 
-      <Alert variant="danger" title="Emergency guidance">
+      <Alert variant="danger" title={t('Emergency guidance')}>
         <p>
-          If you suspect an overdose, or the child has difficulty breathing, is unconscious, has a
-          seizure, or has a severe allergic reaction, seek urgent medical assessment or emergency
-          services immediately. This application does not diagnose, prescribe or replace a doctor or
-          pharmacist.
+          {t(
+            'If you suspect an overdose, or the child has difficulty breathing, is unconscious, has a seizure, or has a severe allergic reaction, seek urgent medical assessment or emergency services immediately. This application does not diagnose, prescribe or replace a doctor or pharmacist.',
+          )}
         </p>
-        {getEmergencyNote() ? <p className="mt-1">Emergency note: {getEmergencyNote()}</p> : null}
+        {emergencyNote ? (
+          <p className="mt-1 font-medium">
+            {t('Emergency note:')} {emergencyNote}
+          </p>
+        ) : null}
       </Alert>
 
-      <Alert variant="info" title="Medication calculation safety">
-        Calculations are available only for products with an ACTIVE, VERIFIED clinical
-        configuration. A calculated dose is never treated as administered. Dosage values are never
-        pre-filled; they must be entered and verified from the product leaflet or by a healthcare
-        professional.
+      <Alert variant="info" title={t('Medication calculation safety')}>
+        {t(
+          'Calculations are available only for products with an ACTIVE, VERIFIED clinical configuration. A calculated dose is never treated as administered. Dosage values are never pre-filled; they must be entered and verified from the product leaflet or by a healthcare professional.',
+        )}
       </Alert>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-5 lg:grid-cols-3">
         {CANONICAL_INGREDIENTS.map((medicationId) => {
           const medProducts = products.filter(
             (product) => product.medicationId === medicationId && !product.archived,
@@ -118,76 +131,65 @@ export function MedicationPage() {
               : getConfigAvailability(configs.filter((config) => relevantIds.has(config.productId)));
 
           return (
-            <Card key={medicationId} className="flex flex-col gap-3">
-              <CardHeader>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-primary">
-                      <Pill className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <CardTitle>{MEDICATION_LABELS[medicationId]}</CardTitle>
-                  </div>
-                  <AvailabilityBadge state={state} />
-                </div>
-                <CardDescription>{MEDICATION_PURPOSES[medicationId].join(' · ')}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1">
-                {state === 'ACTIVE' ? (
-                  <div className="flex flex-col gap-2">
-                    <p className="text-sm text-text-secondary">
-                      Select the exact product you are using:
-                    </p>
-                    {activeProducts.map((product) => (
-                      <Link
-                        key={product.id}
-                        to={`/medication/${product.id}`}
-                        className={buttonClasses({ variant: 'secondary', className: 'w-full justify-start' })}
-                      >
-                        <Syringe className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span className="min-w-0 text-left">
-                          {product.brandName ?? MEDICATION_LABELS[medicationId]}
-                          <span className="block text-xs font-normal opacity-80">
-                            {product.concentrationMg} mg / {product.concentrationVolumeMl} ml
-                          </span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-2">
-                    <Alert variant="warning">
-                      <p>{availabilityMessage(state)}</p>
-                      <p className="mt-1">
-                        A clinical configuration must be created, verified against a reliable source
-                        and activated before calculation is allowed. No generic formula is
-                        substituted.
-                      </p>
-                    </Alert>
+            <MedicationCard
+              key={medicationId}
+              title={t(MEDICATION_LABELS[medicationId])}
+              description={MEDICATION_PURPOSES[medicationId].map((purpose) => t(purpose)).join(' · ')}
+              status={<AvailabilityBadge state={state} />}
+              icon={<Pill className="h-5 w-5" aria-hidden="true" />}
+            >
+              {state === 'ACTIVE' ? (
+                <div className="flex flex-col gap-2">
+                  <p className="text-sm text-text-secondary">{t('Select the exact product you are using:')}</p>
+                  {activeProducts.map((product) => (
                     <Link
-                      to="/settings#clinical"
-                      className={buttonClasses({ variant: 'outline', size: 'sm', className: 'self-start' })}
+                      key={product.id}
+                      to={`/medication/${product.id}`}
+                      className={buttonClasses({
+                        variant: 'secondary',
+                        className: 'w-full justify-start py-3 text-left',
+                      })}
                     >
-                      <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                      Manage clinical configuration
+                      <Syringe className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="min-w-0">
+                        {product.brandName ?? t(MEDICATION_LABELS[medicationId])}
+                        <span className="block text-xs font-normal opacity-80">
+                          {product.concentrationMg} mg / {product.concentrationVolumeMl} ml
+                        </span>
+                      </span>
                     </Link>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  <Alert variant="warning">
+                    <p>{t(availabilityMessage(state))}</p>
+                    <p className="mt-1">
+                      {t(
+                        'A clinical configuration must be created, verified against a reliable source and activated before calculation is allowed. No generic formula is substituted.',
+                      )}
+                    </p>
+                  </Alert>
+                  <Link
+                    to="/settings#clinical"
+                    className={buttonClasses({ variant: 'outline', size: 'sm', className: 'self-start' })}
+                  >
+                    <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                    {t('Manage clinical configuration')}
+                  </Link>
+                </div>
+              )}
+            </MedicationCard>
           );
         })}
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Medication rules in version 1.0</CardTitle>
-          <CardDescription>
-            Only paracetamol, ibuprofen and cetirizine are supported. Each medication has its own
-            independent configuration and safety rules. Cough syrups, antibiotics, decongestants
-            and other antihistamines are not supported.
-          </CardDescription>
-        </CardHeader>
-      </Card>
+      <SectionCard
+        title={t('Medication rules in version 1.0')}
+        description={t(
+          'Only paracetamol, ibuprofen and cetirizine are supported. Each medication has its own independent configuration and safety rules. Cough syrups, antibiotics, decongestants and other antihistamines are not supported.',
+        )}
+      />
     </div>
   );
 }

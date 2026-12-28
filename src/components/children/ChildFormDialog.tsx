@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { useI18n } from '@/i18n';
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Child name is required.'),
@@ -50,6 +51,7 @@ function toDefaults(child?: Child): FormValues {
 }
 
 export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFormDialogProps) {
+  const { t } = useI18n();
   const formId = useId();
   const [serverError, setServerError] = useState('');
   const {
@@ -84,15 +86,15 @@ export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFor
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={child ? 'Edit child profile' : 'Add child profile'}
-      description="Profile updates never change historical medication or growth records."
+      title={child ? t('Edit child profile') : t('Add child profile')}
+      description={t('Profile updates never change historical medication or growth records.')}
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : 'Save child'}
+            {isSubmitting ? t('Saving…') : t('Save child')}
           </Button>
         </>
       }
@@ -101,14 +103,14 @@ export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFor
         {serverError ? <Alert variant="danger">{serverError}</Alert> : null}
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="child-name">Child name</Label>
+          <Label htmlFor="child-name">{t('Child name')}</Label>
           <Input id="child-name" autoComplete="off" {...register('name')} aria-invalid={Boolean(errors.name)} />
           {errors.name ? <p className="text-sm text-danger">{errors.name.message}</p> : null}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="child-dob">Date of birth</Label>
+            <Label htmlFor="child-dob">{t('Date of birth')}</Label>
             <Input
               id="child-dob"
               type="date"
@@ -121,40 +123,40 @@ export function ChildFormDialog({ open, onOpenChange, child, onSaved }: ChildFor
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="child-gender">Gender</Label>
+            <Label htmlFor="child-gender">{t('Gender')}</Label>
             <Select id="child-gender" {...register('gender')}>
-              <option value="UNSPECIFIED">Not specified</option>
-              <option value="FEMALE">Female</option>
-              <option value="MALE">Male</option>
+              <option value="UNSPECIFIED">{t('Not specified')}</option>
+              <option value="FEMALE">{t('Female')}</option>
+              <option value="MALE">{t('Male')}</option>
             </Select>
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="child-allergies">Allergies (optional)</Label>
+          <Label htmlFor="child-allergies">{t('Allergies (optional)')}</Label>
           <Input
             id="child-allergies"
-            placeholder="Comma separated, only if known"
+            placeholder={t('Comma separated, only if known')}
             autoComplete="off"
             {...register('allergies')}
           />
           <p className="text-xs text-text-secondary">
-            The application only records what you enter. It never infers allergies.
+            {t('The application only records what you enter. It never infers allergies.')}
           </p>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="child-conditions">Medical conditions (optional)</Label>
+          <Label htmlFor="child-conditions">{t('Medical conditions (optional)')}</Label>
           <Input
             id="child-conditions"
-            placeholder="Comma separated, only if known"
+            placeholder={t('Comma separated, only if known')}
             autoComplete="off"
             {...register('medicalConditions')}
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="child-notes">Medical notes (optional)</Label>
+          <Label htmlFor="child-notes">{t('Medical notes (optional)')}</Label>
           <Textarea id="child-notes" rows={3} {...register('medicalNotes')} />
         </div>
       </form>

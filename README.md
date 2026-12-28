@@ -5,13 +5,16 @@ records and medication calculations for **paracetamol, ibuprofen and cetirizine*
 
 > This is a personal record-keeping and calculation aid. It is not a diagnostic system, an
 > automated prescription system, or a replacement for a doctor or pharmacist. It ships with **no
-> active clinical configurations and no dosing values**; medication calculators remain disabled
-> until you create, verify and activate a configuration from a reliable source (product leaflet or
-> healthcare professional).
+> verified or active clinical configurations** — all bundled configurations are **DRAFT** — and
+> medication calculators remain disabled until you verify and activate a configuration from a
+> reliable source (product leaflet or healthcare professional).
 
 ## Features
 
 - Multiple child profiles with archive, restore and confirmed cascade delete.
+- Product catalogue JSON import (with optional KKM registration number field) that creates
+  products and DRAFT-only configurations for review and activation.
+- Includes a generated Malaysian oral-liquid product catalogue (`catalogues/ubat_kanak_kanak_malaysia.json`, 99 products and 99 DRAFT clinical configurations, one per product) derived from the supplied NPRA/KKM dataset and verified against the NPRA QUEST3+ leaflet URLs; no configuration is verified or activated automatically.
 - Immutable growth measurement history with weight/height charts, BMI (numerical only) and
   accessible data tables.
 - Three independent medication engines (paracetamol, ibuprofen, cetirizine) with versioned clinical
@@ -29,7 +32,10 @@ records and medication calculations for **paracetamol, ibuprofen and cetirizine*
   medication, date-filtered).
 - Checksummed JSON backup with strict validation and transactional full-replace restore.
 - Installable PWA with offline application shell, update prompt and dark mode.
-- WCAG 2.2 AA-targeted interface, keyboard navigation, responsive mobile-first layout.
+- Premium healthcare UI (v2.0 redesign): token-based design system, collapsible desktop sidebar, mobile bottom navigation, reusable cards/tables/timelines, accessible charts.
+- English and Bahasa Melayu language selection (persisted per device, `EN`/`BM` in the header and Settings).
+- Light, Dark and System appearance modes, persisted per device.
+- WCAG 2.2 AA-targeted interface, keyboard navigation, reduced-motion support, responsive desktop/tablet/mobile layout.
 
 ## Technology stack
 
@@ -67,7 +73,7 @@ src/
   components/     UI primitives, forms, charts, medication and clinical-config components
   database/       Dexie database, schema and repositories
   engine/         Dose rules, dosage engine, clinical config validation, screening catalog
-  i18n/           English string catalogue (Bahasa Melayu-ready structure)
+  i18n/           English catalogue and Bahasa Melayu phrase dictionary/provider
   layouts/        Responsive app shell (desktop sidebar + mobile bottom navigation)
   pages/          Dashboard, Children, Growth, Medication, History, Reports, Settings
   services/       Medication, backup/restore, PDF reports, growth calculations
@@ -92,6 +98,7 @@ docs/             Architecture, database, safety, QA, deployment, guides and rel
 - [Decisions](docs/DECISIONS.md)
 - [Release Report](docs/RELEASE_REPORT.md)
 - [Changelog](docs/CHANGELOG.md)
+- [UI Redesign Screenshots](docs/screenshots/) (before/after captures)
 
 ## Privacy and storage
 

@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useI18n } from '@/i18n';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { ConfigStatusBadge } from '@/components/medication/StatusBadge';
@@ -43,6 +44,7 @@ export function VerifyConfigDialog({
   config,
   onDone,
 }: VerifyConfigDialogProps) {
+  const { t } = useI18n();
   const [verifiedBy, setVerifiedBy] = useState(config.verifiedBy ?? '');
   const [verifiedAt, setVerifiedAt] = useState(
     config.verifiedAt?.slice(0, 10) ?? todayLocal(),
@@ -85,15 +87,15 @@ export function VerifyConfigDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={`Verify configuration v${config.version}`}
-      description="Every value must be checked against a reliable source before this step."
+      title={`${t('Verify configuration')} v${config.version}`}
+      description={t('Every value must be checked against a reliable source before this step.')}
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={busy}>
-            {busy ? 'Saving…' : 'Mark as verified'}
+            {busy ? t('Saving…') : t('Mark as verified')}
           </Button>
         </>
       }
@@ -114,16 +116,16 @@ export function VerifyConfigDialog({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="verify-by">Verified by</Label>
+            <Label htmlFor="verify-by">{t('Verified by')}</Label>
             <Input
               id="verify-by"
               value={verifiedBy}
               onChange={(event) => setVerifiedBy(event.target.value)}
-              placeholder="Name of parent, guardian or professional"
+              placeholder={t('Name of parent, guardian or professional')}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="verify-at">Verification date</Label>
+            <Label htmlFor="verify-at">{t('Verification date')}</Label>
             <Input
               id="verify-at"
               type="date"
@@ -135,7 +137,7 @@ export function VerifyConfigDialog({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="verify-method">Verification method</Label>
+          <Label htmlFor="verify-method">{t('Verification method')}</Label>
           <Select
             id="verify-method"
             value={verificationMethod}
@@ -143,7 +145,7 @@ export function VerifyConfigDialog({
               setVerificationMethod(event.target.value as VerificationMethod | '')
             }
           >
-            <option value="">Select verification method…</option>
+            <option value="">{t('Select verification method…')}</option>
             <option value="LEAFLET_ATTESTATION">
               LEAFLET_ATTESTATION — checked against the product leaflet
             </option>
@@ -155,16 +157,16 @@ export function VerifyConfigDialog({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="verify-reference">Clinical reference</Label>
+            <Label htmlFor="verify-reference">{t('Clinical reference')}</Label>
             <Input
               id="verify-reference"
               value={clinicalReference}
               onChange={(event) => setClinicalReference(event.target.value)}
-              placeholder="Leaflet or reference title"
+              placeholder={t('Leaflet or reference title')}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="verify-reference-version">Reference version / edition</Label>
+            <Label htmlFor="verify-reference-version">{t('Reference version / edition')}</Label>
             <Input
               id="verify-reference-version"
               value={referenceVersion}
@@ -174,7 +176,7 @@ export function VerifyConfigDialog({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="verify-notes">Reference notes (optional)</Label>
+          <Label htmlFor="verify-notes">{t('Reference notes (optional)')}</Label>
           <Textarea
             id="verify-notes"
             rows={2}
@@ -200,6 +202,7 @@ export function ActivateConfigDialog({
   config,
   onDone,
 }: ActivateConfigDialogProps) {
+  const { t } = useI18n();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -221,16 +224,16 @@ export function ActivateConfigDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={`Activate configuration v${config.version}?`}
-      description="Activation enables dose calculation for this product."
+      title={`${t('Activate configuration')} v${config.version}?`}
+      description={t('Activation enables dose calculation for this product.')}
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={busy}>
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            {busy ? 'Activating…' : 'Activate configuration'}
+            {busy ? t('Activating…') : t('Activate configuration')}
           </Button>
         </>
       }
@@ -245,53 +248,53 @@ export function ActivateConfigDialog({
 
         <dl className="grid gap-x-4 gap-y-2 rounded-xl border border-border p-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-text-secondary">Product</dt>
+            <dt className="text-text-secondary">{t('Product')}</dt>
             <dd className="font-medium">{config.productName}</dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Configuration version</dt>
+            <dt className="text-text-secondary">{t('Configuration version')}</dt>
             <dd className="font-medium">v{config.version}</dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Concentration snapshot</dt>
+            <dt className="text-text-secondary">{t('Concentration snapshot')}</dt>
             <dd className="font-medium">
               {config.concentrationMg} mg / {config.concentrationVolumeMl} ml · increment{' '}
               {config.measurementIncrementMl} ml
             </dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Dose rule</dt>
+            <dt className="text-text-secondary">{t('Dose rule')}</dt>
             <dd className="font-medium">{formatDoseRule(config.doseRule)}</dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Maximum single dose</dt>
+            <dt className="text-text-secondary">{t('Maximum single dose')}</dt>
             <dd className="font-medium">
               {config.maximumSingleDoseMg ?? '—'} mg · {config.maximumSingleDoseMgPerKg ?? '—'}{' '}
               mg/kg
             </dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Maximum daily dose</dt>
+            <dt className="text-text-secondary">{t('Maximum daily dose')}</dt>
             <dd className="font-medium">
               {config.maximumDailyDoseMg ?? '—'} mg · {config.maximumDailyDoseMgPerKg ?? '—'}{' '}
               mg/kg
             </dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Cumulative window</dt>
+            <dt className="text-text-secondary">{t('Cumulative window')}</dt>
             <dd className="font-medium">
               {config.cumulativeWindow === 'ROLLING_24H' ? 'Rolling 24 hours' : 'Calendar day'}
             </dd>
           </div>
           <div>
-            <dt className="text-text-secondary">Interval / administrations</dt>
+            <dt className="text-text-secondary">{t('Interval / administrations')}</dt>
             <dd className="font-medium">
               {config.minimumIntervalHours ?? '—'} h · {config.maximumAdministrationsPerDay ?? '—'} per
               window
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-text-secondary">Verification</dt>
+            <dt className="text-text-secondary">{t('Verification')}</dt>
             <dd className="font-medium">
               {config.verifiedBy} · {config.verifiedAt} ·{' '}
               {config.verificationMethod === 'LEAFLET_ATTESTATION'
@@ -301,7 +304,7 @@ export function ActivateConfigDialog({
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-text-secondary">Screening items</dt>
+            <dt className="text-text-secondary">{t('Screening items')}</dt>
             <dd className="font-medium">
               {config.contraindications.length > 0
                 ? config.contraindications
@@ -323,6 +326,7 @@ export interface ConfigAuditDialogProps {
 }
 
 export function ConfigAuditDialog({ open, onOpenChange, config }: ConfigAuditDialogProps) {
+  const { t } = useI18n();
   const events =
     useLiveQuery(
       () => (config ? listAuditEvents({ entityId: config.id }) : Promise.resolve([])),
@@ -341,7 +345,7 @@ export function ConfigAuditDialog({ open, onOpenChange, config }: ConfigAuditDia
       <div className="flex flex-col gap-3">
         {config ? <ConfigStatusBadge status={config.status} /> : null}
         {events.length === 0 ? (
-          <p className="text-sm text-text-secondary">No audit events recorded.</p>
+          <p className="text-sm text-text-secondary">{t('No audit events recorded.')}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {events.map((event) => (

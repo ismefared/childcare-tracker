@@ -132,3 +132,24 @@ export async function updateGrowth(
     return updated;
   });
 }
+
+export async function deleteGrowth(id: string): Promise<void> {
+  await db.transaction('rw', db.growthRecords, db.auditEvents, async () => {
+    const existing = await db.growthRecords.get(id);
+    if (!existing) throw new AppError('GROWTH_NOT_FOUND', 'Growth record could not be found.');
+    await db.growthRecords.delete(id);
+    await recordAudit({
+      entityType: 'growthRecord',
+      entityId: id,
+      action: 'DELETE',
+      previousValue: {
+        childId: existing.childId,
+        measuredAt: existing.measuredAt,
+        weightKg: existing.weightKg,
+        heightCm: existing.heightCm,
+        measurementType: existing.measurementType,
+        notes: existing.notes,
+      },
+    });
+  });
+}

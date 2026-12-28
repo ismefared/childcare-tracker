@@ -53,12 +53,19 @@ worker.
   - `report.service.ts`: jsPDF report builder/download (profile, growth, medication, date filter).
   - `growth.service.ts`: BMI and change calculations.
 - **State**: server state is local IndexedDB, observed with `dexie-react-hooks` `useLiveQuery`. UI
-  preferences (theme, selected child ID, optional emergency note) use `localStorage` only.
+  preferences (theme mode, language, sidebar collapse state, selected child ID, bundled-catalogue
+  revision, optional emergency note) use `localStorage` only.
 - **Routing**: `src/app/router.tsx` maps `/`, `/children`, `/growth`, `/medication`,
   `/medication/:productId`, `/history`, `/reports`, `/settings`; unknown routes redirect to `/`.
-- **Layout**: desktop collapsible sidebar (7 destinations) and mobile bottom navigation (Home,
-  Children, Dosage, History, Settings). Growth and Reports are reachable from dashboard quick
-  actions and desktop navigation; child selection is preserved across routes via the provider.
+- **Layout**: desktop collapsible sidebar (7 destinations, collapsed preference persisted) and
+  mobile bottom navigation (Home, Children, Dosage, History, Settings). Growth and Reports are
+  reachable from dashboard quick actions and desktop navigation; child selection is preserved
+  across routes via the provider. The sticky header holds the child selector, language selector
+  (English/Bahasa Melayu) and theme toggle (Light/Dark/System).
+- **Presentation layer (v2.0):** CSS-variable design tokens with light/dark palettes, reusable
+  components in `src/components/common/` and `src/components/layout/`, and `I18nProvider`/`useI18n`
+  (`src/i18n/`) with English keys plus a Bahasa Melayu phrase dictionary. Presentation changes do
+  not alter repositories, the dosage engine or persistence schema.
 
 ## Medication data flow
 

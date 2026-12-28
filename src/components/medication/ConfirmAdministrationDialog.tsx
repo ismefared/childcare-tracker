@@ -10,6 +10,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useI18n } from '@/i18n';
 
 export interface ConfirmAdministrationDialogProps {
   record: MedicationRecord | null;
@@ -24,6 +25,7 @@ export function ConfirmAdministrationDialog({
   onOpenChange,
   onDone,
 }: ConfirmAdministrationDialogProps) {
+  const { t } = useI18n();
   const [administeredAt, setAdministeredAt] = useState(() => toDateTimeLocalValue(new Date()));
   const [doseMg, setDoseMg] = useState(
     record?.calculatedDoseMg !== undefined ? String(record.calculatedDoseMg) : '',
@@ -77,15 +79,15 @@ export function ConfirmAdministrationDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Confirm medication administered"
-      description="This is a separate confirmation. A saved calculation is never treated as administered automatically."
+      title={t('Confirm medication administered')}
+      description={t('This is a separate confirmation. A saved calculation is never treated as administered automatically.')}
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={saving}>
-            {saving ? 'Saving…' : 'Confirm administered'}
+            {saving ? t('Saving…') : t('Confirm administered')}
           </Button>
         </>
       }
@@ -94,12 +96,12 @@ export function ConfirmAdministrationDialog({
         {error ? <Alert variant="danger">{error}</Alert> : null}
 
         <Alert variant="info">
-          Calculated: <strong>{record.calculatedDoseMg ?? '—'} mg</strong> /{' '}
+          {t('Calculated:')} <strong>{record.calculatedDoseMg ?? '—'} mg</strong> /{' '}
           <strong>{record.calculatedVolumeMl ?? '—'} ml</strong> of {record.productName}.
         </Alert>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="administered-at">Time administered</Label>
+          <Label htmlFor="administered-at">{t('Time administered')}</Label>
           <Input
             id="administered-at"
             type="datetime-local"
@@ -108,13 +110,13 @@ export function ConfirmAdministrationDialog({
             onChange={(event) => setAdministeredAt(event.target.value)}
           />
           <p className="text-xs text-text-secondary">
-            Past times can be corrected here. Future times are rejected.
+            {t('Past times can be corrected here. Future times are rejected.')}
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="administered-dose">Actual administered dose (mg)</Label>
+            <Label htmlFor="administered-dose">{t('Actual administered dose (mg)')}</Label>
             <Input
               id="administered-dose"
               type="number"
@@ -125,7 +127,7 @@ export function ConfirmAdministrationDialog({
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="administered-volume">Actual administered volume (ml)</Label>
+            <Label htmlFor="administered-volume">{t('Actual administered volume (ml)')}</Label>
             <Input
               id="administered-volume"
               type="number"
@@ -147,8 +149,7 @@ export function ConfirmAdministrationDialog({
                 onChange={(event) => setAcknowledgeDifferent(event.target.checked)}
               />
               <span>
-                I confirm the administered dose differs from the calculated value and I have
-                recorded a reason in notes.
+                {t('I confirm the administered dose differs from the calculated value and I have recorded a reason in notes.')}
               </span>
             </label>
           </div>
@@ -156,7 +157,7 @@ export function ConfirmAdministrationDialog({
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="administered-notes">
-            Notes {differs ? '(a reason is required for a different dose)' : '(optional)'}
+            {t('Notes')} {differs ? t('(a reason is required for a different dose)') : t('(optional)')}
           </Label>
           <Textarea
             id="administered-notes"

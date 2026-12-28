@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useI18n } from '@/i18n';
 import { Button } from './button';
 
 export interface DialogProps {
@@ -23,6 +24,7 @@ export function Dialog({
 }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const { t } = useI18n();
 
   useEffect(() => {
     const element = dialogRef.current;
@@ -46,7 +48,7 @@ export function Dialog({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className={`m-auto max-h-[88vh] w-[min(94vw,${size === 'lg' ? '760px' : '560px'})] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl`}
+      className={`m-auto max-h-[90vh] w-[min(94vw,${size === 'lg' ? '760px' : '560px'})] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl`}
       onCancel={(event) => {
         event.preventDefault();
         onOpenChange(false);
@@ -59,7 +61,7 @@ export function Dialog({
       }}
     >
       {open ? (
-        <div className="flex max-h-[88vh] flex-col">
+        <div className="flex max-h-[90vh] flex-col">
           <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
             <div className="min-w-0">
               <h2 id={titleId} className="text-lg font-semibold text-text-primary">
@@ -70,7 +72,7 @@ export function Dialog({
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Close dialog"
+              aria-label={t('Close dialog')}
               onClick={() => onOpenChange(false)}
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -78,7 +80,7 @@ export function Dialog({
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
           {footer ? (
-            <div className="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-border bg-surface-secondary/50 px-5 py-3">
               {footer}
             </div>
           ) : null}

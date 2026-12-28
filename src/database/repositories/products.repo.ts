@@ -14,6 +14,7 @@ import { recordAudit } from './audit.repo';
 export interface ProductInput {
   medicationId: CanonicalIngredient;
   brandName?: string;
+  registrationNumber?: string;
   formulation: Formulation;
   concentrationMg: number;
   concentrationVolumeMl: number;
@@ -66,6 +67,7 @@ export async function createProduct(input: ProductInput): Promise<MedicationProd
     medicationId: input.medicationId,
     activeIngredient: input.medicationId,
     brandName: input.brandName?.trim() || undefined,
+    registrationNumber: input.registrationNumber?.trim() || undefined,
     formulation: input.formulation,
     concentrationMg: input.concentrationMg,
     concentrationVolumeMl: input.concentrationVolumeMl,
@@ -83,6 +85,7 @@ export async function createProduct(input: ProductInput): Promise<MedicationProd
       newValue: {
         medicationId: product.medicationId,
         brandName: product.brandName,
+        registrationNumber: product.registrationNumber,
         formulation: product.formulation,
         concentrationMg: product.concentrationMg,
         concentrationVolumeMl: product.concentrationVolumeMl,
@@ -103,6 +106,10 @@ export async function updateProduct(
     const merged: ProductInput = {
       medicationId: existing.medicationId,
       brandName: patch.brandName !== undefined ? patch.brandName : existing.brandName,
+      registrationNumber:
+        patch.registrationNumber !== undefined
+          ? patch.registrationNumber
+          : existing.registrationNumber,
       formulation: patch.formulation ?? existing.formulation,
       concentrationMg: patch.concentrationMg ?? existing.concentrationMg,
       concentrationVolumeMl: patch.concentrationVolumeMl ?? existing.concentrationVolumeMl,
@@ -113,6 +120,7 @@ export async function updateProduct(
       ...existing,
       ...merged,
       brandName: merged.brandName?.trim() || undefined,
+      registrationNumber: merged.registrationNumber?.trim() || undefined,
       updatedAt: nowIso(),
     };
     await db.medicationProducts.put(updated);
@@ -122,6 +130,7 @@ export async function updateProduct(
       action: 'UPDATE',
       previousValue: {
         brandName: existing.brandName,
+        registrationNumber: existing.registrationNumber,
         formulation: existing.formulation,
         concentrationMg: existing.concentrationMg,
         concentrationVolumeMl: existing.concentrationVolumeMl,
@@ -129,6 +138,7 @@ export async function updateProduct(
       },
       newValue: {
         brandName: updated.brandName,
+        registrationNumber: updated.registrationNumber,
         formulation: updated.formulation,
         concentrationMg: updated.concentrationMg,
         concentrationVolumeMl: updated.concentrationVolumeMl,

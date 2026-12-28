@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useI18n } from '@/i18n';
 import { Textarea } from '@/components/ui/textarea';
 import { MedicationRecordStatusBadge } from './StatusBadge';
 
@@ -38,6 +39,7 @@ export function RecordDetailDialog({
   onOpenChange,
   onRequestAdminister,
 }: RecordDetailDialogProps) {
+  const { t } = useI18n();
   const record = useLiveQuery(
     async () => {
       if (!recordId) return undefined;
@@ -145,12 +147,12 @@ export function RecordDetailDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={record ? `Record details · ${MEDICATION_LABELS[record.medicationId]}` : 'Record details'}
+      title={record ? `${t('Record details')} · ${t(MEDICATION_LABELS[record.medicationId])}` : t('Record details')}
       description={record ? record.productName : undefined}
       size="lg"
     >
       {!record ? (
-        <p className="text-sm text-text-secondary">Loading record…</p>
+        <p className="text-sm text-text-secondary">{t('Loading record…')}</p>
       ) : (
         <div className="flex flex-col gap-4">
           {error ? <Alert variant="danger">{error}</Alert> : null}
@@ -171,31 +173,31 @@ export function RecordDetailDialog({
 
           <dl className="grid gap-x-4 gap-y-2 rounded-xl border border-border p-3 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-text-secondary">Active ingredient</dt>
+              <dt className="text-text-secondary">{t('Active ingredient')}</dt>
               <dd className="font-medium">{MEDICATION_LABELS[record.activeIngredient]}</dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Product</dt>
+              <dt className="text-text-secondary">{t('Product')}</dt>
               <dd className="font-medium">{record.productName}</dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Concentration snapshot</dt>
+              <dt className="text-text-secondary">{t('Concentration snapshot')}</dt>
               <dd className="font-medium">
                 {record.concentrationMg} mg / {record.concentrationVolumeMl} ml
               </dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Clinical configuration</dt>
+              <dt className="text-text-secondary">{t('Clinical configuration')}</dt>
               <dd className="font-medium">
                 {record.clinicalConfigVersion ? `Version ${record.clinicalConfigVersion}` : '—'}
               </dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Calculated at</dt>
+              <dt className="text-text-secondary">{t('Calculated at')}</dt>
               <dd className="font-medium">{formatDisplayDateTime(record.calculatedAt)}</dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Calculated dose / volume</dt>
+              <dt className="text-text-secondary">{t('Calculated dose / volume')}</dt>
               <dd className="font-medium">
                 {record.calculatedDoseMg ?? '—'} mg / {record.calculatedVolumeMl ?? '—'} ml
                 {record.calculatedVolumeMlUnrounded !== undefined ? (
@@ -207,13 +209,13 @@ export function RecordDetailDialog({
               </dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Administered at</dt>
+              <dt className="text-text-secondary">{t('Administered at')}</dt>
               <dd className="font-medium">
                 {record.administeredAt ? formatDisplayDateTime(record.administeredAt) : 'Not administered'}
               </dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Administered dose / volume</dt>
+              <dt className="text-text-secondary">{t('Administered dose / volume')}</dt>
               <dd className="font-medium">
                 {record.administeredDoseMg !== undefined
                   ? `${record.administeredDoseMg} mg / ${record.administeredVolumeMl ?? '—'} ml`
@@ -221,7 +223,7 @@ export function RecordDetailDialog({
               </dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Weight at calculation</dt>
+              <dt className="text-text-secondary">{t('Weight at calculation')}</dt>
               <dd className="font-medium">
                 {record.weightKg !== undefined ? `${record.weightKg} kg` : 'Not required'}
                 {record.weightMeasuredAt
@@ -230,13 +232,13 @@ export function RecordDetailDialog({
               </dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Age at calculation</dt>
+              <dt className="text-text-secondary">{t('Age at calculation')}</dt>
               <dd className="font-medium">
                 {record.ageMonths} months (exact age stored as {record.ageMonths.toFixed(2)})
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-text-secondary">Illness episode</dt>
+              <dt className="text-text-secondary">{t('Illness episode')}</dt>
               <dd className="font-medium">
                 {episode
                   ? `${formatDisplayDate(episode.startDate)}${
@@ -265,7 +267,7 @@ export function RecordDetailDialog({
           ) : null}
 
           <div className="flex flex-col gap-2 rounded-xl border border-border p-3">
-            <Label htmlFor="record-notes">Notes</Label>
+            <Label htmlFor="record-notes">{t('Notes')}</Label>
             <Textarea
               id="record-notes"
               rows={3}
@@ -274,7 +276,7 @@ export function RecordDetailDialog({
             />
             <Button variant="outline" size="sm" onClick={() => void saveNotes()} disabled={busy}>
               <Save className="h-4 w-4" aria-hidden="true" />
-              Save notes
+              {t('Save notes')}
             </Button>
             <p className="text-xs text-text-secondary">
               Notes can be edited with an audit trail. Dose, concentration and timestamp fields of
@@ -285,7 +287,7 @@ export function RecordDetailDialog({
           {!record.supersededById ? (
             <div className="flex flex-col gap-2 rounded-xl border border-border p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-semibold">Correct this record</p>
+                <p className="text-sm font-semibold">{t('Correct this record')}</p>
                 <Button
                   variant="outline"
                   size="sm"
@@ -304,7 +306,7 @@ export function RecordDetailDialog({
                   </Alert>
                   <div className="grid gap-3 sm:grid-cols-3">
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="correct-administered-at">Administered at</Label>
+                      <Label htmlFor="correct-administered-at">{t('Administered at')}</Label>
                       <Input
                         id="correct-administered-at"
                         type="datetime-local"
@@ -314,7 +316,7 @@ export function RecordDetailDialog({
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="correct-dose">Administered dose (mg)</Label>
+                      <Label htmlFor="correct-dose">{t('Administered dose (mg)')}</Label>
                       <Input
                         id="correct-dose"
                         type="number"
@@ -324,7 +326,7 @@ export function RecordDetailDialog({
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="correct-volume">Administered volume (ml)</Label>
+                      <Label htmlFor="correct-volume">{t('Administered volume (ml)')}</Label>
                       <Input
                         id="correct-volume"
                         type="number"
@@ -335,7 +337,7 @@ export function RecordDetailDialog({
                     </div>
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="correct-reason">Correction reason (required)</Label>
+                    <Label htmlFor="correct-reason">{t('Correction reason (required)')}</Label>
                     <Input
                       id="correct-reason"
                       value={correctionReason}
@@ -343,7 +345,7 @@ export function RecordDetailDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="correct-notes">Notes</Label>
+                    <Label htmlFor="correct-notes">{t('Notes')}</Label>
                     <Textarea
                       id="correct-notes"
                       rows={2}
@@ -364,9 +366,9 @@ export function RecordDetailDialog({
           ) : null}
 
           <div>
-            <h3 className="mb-2 text-sm font-semibold">Audit history for this record</h3>
+            <h3 className="mb-2 text-sm font-semibold">{t('Audit history for this record')}</h3>
             {audits.length === 0 ? (
-              <p className="text-sm text-text-secondary">No audit events recorded.</p>
+              <p className="text-sm text-text-secondary">{t('No audit events recorded.')}</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {audits.map((event) => (

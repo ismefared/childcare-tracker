@@ -1,26 +1,35 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   Download,
+  Globe2,
   HardDrive,
+  Languages,
+  Monitor,
+  Moon,
   Phone,
   RotateCcw,
   Save,
   ShieldAlert,
+  Sun,
   Trash2,
   Upload,
 } from 'lucide-react';
 
 import { listClinicalConfigs } from '@/database/repositories/clinicalConfig.repo';
 import { listProducts, productDisplayName } from '@/database/repositories/products.repo';
-import { useTheme } from '@/app/providers/ThemeProvider';
+import { useSelectedChild } from '@/app/providers/SelectedChildProvider';
+import { useTheme, type ThemeMode } from '@/app/providers/ThemeProvider';
+import { ConfirmationDialog } from '@/components/common/ConfirmationDialog';
+import { FormField } from '@/components/common/FormField';
 import { PageHeader } from '@/components/common/PageHeader';
+import { SectionCard } from '@/components/common/SectionCard';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Select } from '@/components/ui/select';
+import { LOCALES, useI18n } from '@/i18n';
 import {
   backupFileName,
   buildBackup,
@@ -50,7 +59,9 @@ function formatBytes(bytes?: number): string {
 }
 
 export function SettingsPage() {
-  const { theme, setTheme } = useTheme();
+  const { t, locale, setLocale } = useI18n();
+  const { themeMode, setThemeMode } = useTheme();
+  const { children, selectedChildId, setSelectedChildId } = useSelectedChild();
   const configs =
     useLiveQuery(() => listClinicalConfigs(), [], [] as ClinicalMedicationConfig[]) ?? [];
   const products =
@@ -78,7 +89,7 @@ export function SettingsPage() {
   });
   const [emergencySaved, setEmergencySaved] = useState(false);
 
-  const refreshStorage = async () => {
+  const refreshStorage = useCallback(async () => {
     setStorageError('');
     try {
       if (navigator.storage?.estimate) {
@@ -90,14 +101,14 @@ export function SettingsPage() {
         setPersisted(await navigator.storage.persisted());
       }
     } catch {
-      setStorageError('Storage estimate is not available in this browser.');
+      setStorageError(t('Storage estimate is not available in this browser.'));
     }
-  };
+  }, [t]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- storage estimate resolves asynchronously
     void refreshStorage();
-  }, []);
+  }, [refreshStorage]);
 
   const activeConfigs = configs.filter((config) => config.status === 'ACTIVE');
 
@@ -107,12 +118,8 @@ export function SettingsPage() {
     setBusy(true);
     try {
       const envelope = await buildBackup();
-      downloadTextFile(
-        backupFileName(),
-        JSON.stringify(envelope, null, 2),
-        'application/json',
-      );
-      setMessage('JSON backup generated. Keep the file safe; it contains personal child data.');
+      downloadTextFile(backupFileName(), JSON.stringify(envelope, null, 2), 'application/json');
+      setMessage(t('JSON backup generated. Keep the file safe; it contains personal child data.'));
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -145,7 +152,7 @@ export function SettingsPage() {
     try {
       await restoreFromEnvelope(restorePreview.envelope);
       setRestorePreview(null);
-      setMessage('Backup restored. All records were replaced in one transaction.');
+      setMessage(t('Backup restored. All records were replaced in one transaction.'));
     } catch (err) {
       setRestoreError(getErrorMessage(err));
     } finally {
@@ -159,7 +166,7 @@ export function SettingsPage() {
     try {
       await clearAllData();
       setConfirmClearOpen(false);
-      setMessage('All local data has been cleared.');
+      setMessage(t('All local data has been cleared.'));
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -173,11 +180,11 @@ export function SettingsPage() {
       if (navigator.storage?.persist) {
         await navigator.storage.persist();
       } else {
-        setStorageError('Persistent storage requests are not supported in this browser.');
+        setStorageError(t('Persistent storage requests are not supported in this browser.'));
       }
       await refreshStorage();
     } catch {
-      setStorageError('Persistent storage could not be requested in this browser.');
+      setStorageError(t('Persistent storage could not be requested in this browser.'));
     }
   };
 
@@ -187,114 +194,163 @@ export function SettingsPage() {
       setEmergencySaved(true);
       setTimeout(() => setEmergencySaved(false), 2500);
     } catch {
-      setError('The emergency note could not be saved in this browser.');
+      setError(t('The emergency note could not be saved in this browser.'));
     }
   };
 
+  const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
+    { value: 'light', label: t('Light'), icon: Sun },
+    { value: 'dark', label: t('Dark'), icon: Moon },
+    { value: 'system', label: t('System'), icon: Monitor },
+  ];
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <PageHeader
-        title="Settings & backup"
-        description="Manage appearance, storage, backups, emergency information and clinical configurations. All data remains on this device."
+        eyebrow={t('Preferences & administration')}
+        title={t('Settings & backup')}
+        description={t(
+          'Manage appearance, storage, backups, emergency information and clinical configurations. All data remains on this device.',
+        )}
       />
 
       {error ? <Alert variant="danger">{error}</Alert> : null}
       {message ? <Alert variant="success">{message}</Alert> : null}
 
+      <div className="grid gap-5 lg:grid-cols-2">
+        <SectionCard
+          title={t('General')}
+          description={t('Application preferences and default child.')}
+        >
+          <FormField label={t('Default child')} htmlFor="default-child" hint={t('Used by the header selector and dashboard.')}>
+            <Select
+              id="default-child"
+              value={selectedChildId}
+              disabled={children.length === 0}
+              onChange={(event) => setSelectedChildId(event.target.value)}
+            >
+              {children.length === 0 ? <option value="">{t('No child profiles yet')}</option> : null}
+              {children.map((child) => (
+                <option key={child.id} value={child.id}>
+                  {child.name}
+                </option>
+              ))}
+            </Select>
+          </FormField>
+        </SectionCard>
+
+        <SectionCard
+          title={t('Appearance')}
+          description={t('Light and dark themes are supported on every screen.')}
+        >
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="mb-2 flex items-center gap-2 text-sm font-medium">
+                <Sun className="h-4 w-4 text-primary" aria-hidden="true" />
+                {t('Theme')}
+              </p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t('Theme')}>
+                {themeOptions.map((option) => {
+                  const Icon = option.icon;
+                  return (
+                    <Button
+                      key={option.value}
+                      variant={themeMode === option.value ? 'primary' : 'outline'}
+                      size="sm"
+                      aria-pressed={themeMode === option.value}
+                      onClick={() => setThemeMode(option.value)}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      {option.label}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+            <div>
+              <p className="mb-2 flex items-center gap-2 text-sm font-medium">
+                <Languages className="h-4 w-4 text-primary" aria-hidden="true" />
+                {t('Language')}
+              </p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t('Language')}>
+                {LOCALES.map((item) => (
+                  <Button
+                    key={item.value}
+                    variant={locale === item.value ? 'primary' : 'outline'}
+                    size="sm"
+                    aria-pressed={locale === item.value}
+                    onClick={() => setLocale(item.value)}
+                  >
+                    <Globe2 className="h-4 w-4" aria-hidden="true" />
+                    {item.label}
+                  </Button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-text-secondary">
+                {t('Changes apply immediately across the application and are saved on this device.')}
+              </p>
+            </div>
+          </div>
+        </SectionCard>
+      </div>
+
       <ClinicalConfigSection />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Appearance</CardTitle>
-          <CardDescription>Light and dark themes are supported on every screen.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Theme">
-            <Button
-              variant={theme === 'light' ? 'primary' : 'outline'}
-              size="sm"
-              aria-pressed={theme === 'light'}
-              onClick={() => setTheme('light')}
-            >
-              Light
-            </Button>
-            <Button
-              variant={theme === 'dark' ? 'primary' : 'outline'}
-              size="sm"
-              aria-pressed={theme === 'dark'}
-              onClick={() => setTheme('dark')}
-            >
-              Dark
-            </Button>
-          </div>
-          <p className="text-xs text-text-secondary">
-            Language: English. UI strings are stored in a catalogue so Bahasa Melayu can be added
-            without restructuring components.
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Backup and restore</CardTitle>
-          <CardDescription>
-            JSON backup includes child profiles, growth records, medication products, medication
-            history, clinical configurations, illness episodes, audit events and the schema version.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <SectionCard
+          title={t('Backup and restore')}
+          description={t(
+            'JSON backup includes child profiles, growth records, medication products, medication history, clinical configurations, illness episodes, audit events and the schema version.',
+          )}
+        >
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => void exportBackup()} disabled={busy}>
               <Download className="h-4 w-4" aria-hidden="true" />
-              Export JSON backup
+              {t('Export JSON backup')}
             </Button>
-            <Button
-              variant="outline"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={busy}
-            >
+            <Button variant="outline" onClick={() => fileInputRef.current?.click()} disabled={busy}>
               <Upload className="h-4 w-4" aria-hidden="true" />
-              Restore from backup file
+              {t('Restore from backup file')}
             </Button>
             <input
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"
               className="visually-hidden"
-              aria-label="Select backup file"
+              aria-label={t('Select backup file')}
               onChange={(event) => void handleFileSelected(event.target.files?.[0])}
             />
           </div>
-          <p className="text-xs text-text-secondary">
-            Restore validates the file format, schema version, data types, relationships,
-            duplicates and checksum before showing a summary. Version 1.0 supports full replace
-            restore only; existing data is never overwritten silently.
+          <p className="text-xs leading-relaxed text-text-secondary">
+            {t(
+              'Restore validates the file format, schema version, data types, relationships, duplicates and checksum before showing a summary. Version 1.0 supports full replace restore only; existing data is never overwritten silently.',
+            )}
           </p>
-        </CardContent>
-      </Card>
+        </SectionCard>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Storage on this device</CardTitle>
-          <CardDescription>
-            IndexedDB storage is device-specific and is not encrypted by default. Browser settings
-            or clearing site data can delete it.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <dl className="grid gap-2 text-sm sm:grid-cols-3">
+        <SectionCard
+          title={t('Storage on this device')}
+          description={t(
+            'IndexedDB storage is device-specific and is not encrypted by default. Browser settings or clearing site data can delete it.',
+          )}
+        >
+          <dl className="grid grid-cols-3 gap-2 rounded-xl bg-surface-secondary/60 p-3 text-sm">
             <div>
-              <dt className="text-text-secondary">Estimated usage</dt>
-              <dd className="font-medium">{formatBytes(usage)}</dd>
+              <dt className="text-xs text-text-secondary">{t('Estimated usage')}</dt>
+              <dd className="mt-1 font-semibold">{formatBytes(usage)}</dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Estimated quota</dt>
-              <dd className="font-medium">{formatBytes(quota)}</dd>
+              <dt className="text-xs text-text-secondary">{t('Estimated quota')}</dt>
+              <dd className="mt-1 font-semibold">{formatBytes(quota)}</dd>
             </div>
             <div>
-              <dt className="text-text-secondary">Persistent storage</dt>
-              <dd className="font-medium">
-                {persisted === undefined ? 'Unknown' : persisted ? 'Granted' : 'Not granted'}
+              <dt className="text-xs text-text-secondary">{t('Persistent storage')}</dt>
+              <dd className="mt-1 font-semibold">
+                {persisted === undefined
+                  ? t('Unknown')
+                  : persisted
+                    ? t('Granted')
+                    : t('Not granted')}
               </dd>
             </div>
           </dl>
@@ -302,73 +358,73 @@ export function SettingsPage() {
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => void requestPersistentStorage()}>
               <HardDrive className="h-4 w-4" aria-hidden="true" />
-              Request persistent storage
+              {t('Request persistent storage')}
             </Button>
             <Button variant="ghost" size="sm" onClick={() => void refreshStorage()}>
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Refresh storage estimate
+              {t('Refresh storage estimate')}
             </Button>
           </div>
-          <p className="text-xs text-text-secondary">
-            On iPhone and iPad, add the application to the Home Screen and export backups
-            regularly; mobile browsers can evict site data after periods of non-use.
+          <p className="text-xs leading-relaxed text-text-secondary">
+            {t(
+              'On iPhone and iPad, add the application to the Home Screen and export backups regularly; mobile browsers can evict site data after periods of non-use.',
+            )}
           </p>
-        </CardContent>
-      </Card>
+        </SectionCard>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Emergency information note</CardTitle>
-          <CardDescription>
-            Optional note shown with emergency guidance (for example your local emergency number
-            or poison centre number). It is stored only in this browser and is not part of backups.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="emergency-note">Emergency contact note</Label>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <SectionCard
+          title={t('Emergency information note')}
+          description={t(
+            'Optional note shown with emergency guidance (for example your local emergency number or poison centre number). It is stored only in this browser and is not part of backups.',
+          )}
+        >
+          <FormField label={t('Emergency contact note')} htmlFor="emergency-note">
             <Input
               id="emergency-note"
               value={emergencyNote}
               onChange={(event) => setEmergencyNote(event.target.value)}
-              placeholder="e.g. Emergency: 999 · Poison Centre: <number from official source>"
+              placeholder={t('e.g. Emergency: 999 · Poison Centre: <number from official source>')}
             />
+          </FormField>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="outline" size="sm" onClick={saveEmergencyNote}>
+              <Save className="h-4 w-4" aria-hidden="true" />
+              {t('Save note')}
+            </Button>
+            {emergencySaved ? (
+              <p className="text-sm font-medium text-success">{t('Emergency note saved.')}</p>
+            ) : null}
           </div>
-          <Button variant="outline" size="sm" className="self-start" onClick={saveEmergencyNote}>
-            <Save className="h-4 w-4" aria-hidden="true" />
-            Save note
-          </Button>
-          {emergencySaved ? <p className="text-sm text-success">Emergency note saved.</p> : null}
-        </CardContent>
-      </Card>
+        </SectionCard>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>About</CardTitle>
-          <CardDescription>{APP_NAME}</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <SectionCard title={t('About')} description={APP_NAME}>
           <dl className="grid gap-2 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-text-secondary">Application version</dt>
-              <dd className="font-medium">{APP_VERSION}</dd>
+            <div className="rounded-xl bg-surface-secondary/60 p-3">
+              <dt className="text-xs text-text-secondary">{t('Application version')}</dt>
+              <dd className="mt-1 font-semibold">{APP_VERSION}</dd>
             </div>
-            <div>
-              <dt className="text-text-secondary">Database schema version</dt>
-              <dd className="font-medium">{DB_SCHEMA_VERSION}</dd>
+            <div className="rounded-xl bg-surface-secondary/60 p-3">
+              <dt className="text-xs text-text-secondary">{t('Database schema version')}</dt>
+              <dd className="mt-1 font-semibold">{DB_SCHEMA_VERSION}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-text-secondary">ACTIVE clinical configurations</dt>
-              <dd className="font-medium">
+              <dt className="text-xs text-text-secondary">{t('ACTIVE clinical configurations')}</dt>
+              <dd className="mt-1 font-medium">
                 {activeConfigs.length === 0 ? (
-                  'None. All medication calculators are disabled until a configuration is verified and activated.'
+                  <span className="text-text-secondary">
+                    {t(
+                      'None. All medication calculators are disabled until a configuration is verified and activated.',
+                    )}
+                  </span>
                 ) : (
-                  <ul className="mt-1 flex flex-col gap-1">
+                  <ul className="mt-1 flex flex-col gap-1.5">
                     {activeConfigs.map((config) => {
                       const product = products.find((item) => item.id === config.productId);
                       return (
-                        <li key={config.id}>
-                          {product ? productDisplayName(product) : config.productName} — version{' '}
+                        <li key={config.id} className="rounded-lg bg-success-bg px-2.5 py-1.5 text-success">
+                          {product ? productDisplayName(product) : config.productName} — {t('Version')}{' '}
                           {config.version}
                         </li>
                       );
@@ -378,49 +434,47 @@ export function SettingsPage() {
               </dd>
             </div>
           </dl>
-          <p className="text-xs text-text-secondary">
-            This is a personal record-keeping and calculation aid. It is not a diagnostic system, an
-            automated prescription system, or a replacement for a doctor or pharmacist.
+          <p className="text-xs leading-relaxed text-text-secondary">
+            {t(
+              'This is a personal record-keeping and calculation aid. It is not a diagnostic system, an automated prescription system, or a replacement for a doctor or pharmacist.',
+            )}
           </p>
-        </CardContent>
-      </Card>
+        </SectionCard>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-danger">Data management</CardTitle>
-          <CardDescription>
-            Clearing data removes every child profile, record, configuration and audit event from
-            this device. Export a backup first.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button
-            variant="danger"
-            className="self-start"
-            onClick={() => setConfirmClearOpen(true)}
-            disabled={busy}
-          >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-            Clear all local data
-          </Button>
-        </CardContent>
-      </Card>
+      <SectionCard
+        title={t('Data management')}
+        description={t(
+          'Clearing data removes every child profile, record, configuration and audit event from this device. Export a backup first.',
+        )}
+        className="border-danger/30"
+      >
+        <Button
+          variant="danger"
+          className="self-start"
+          onClick={() => setConfirmClearOpen(true)}
+          disabled={busy}
+        >
+          <Trash2 className="h-4 w-4" aria-hidden="true" />
+          {t('Clear all local data')}
+        </Button>
+      </SectionCard>
 
       <Dialog
         open={Boolean(restorePreview)}
         onOpenChange={(open) => {
           if (!open) setRestorePreview(null);
         }}
-        title="Restore backup"
-        description="Review the backup contents before replacing all local data."
+        title={t('Restore backup')}
+        description={t('Review the backup contents before replacing all local data.')}
         size="lg"
         footer={
           <>
             <Button variant="outline" onClick={() => setRestorePreview(null)} disabled={busy}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button variant="danger" onClick={() => void confirmRestore()} disabled={busy}>
-              {busy ? 'Restoring…' : 'Replace all data with backup'}
+              {busy ? t('Restoring…') : t('Replace all data with backup')}
             </Button>
           </>
         }
@@ -428,50 +482,34 @@ export function SettingsPage() {
         {restorePreview ? (
           <div className="flex flex-col gap-4">
             {restoreError ? <Alert variant="danger">{restoreError}</Alert> : null}
-            <Alert variant="warning" title="Full replace restore">
-              This restores the backup in one transaction and replaces all current local data. No
-              existing data is merged or overwritten silently.
+            <Alert variant="warning" title={t('Full replace restore')}>
+              {t(
+                'This restores the backup in one transaction and replaces all current local data. No existing data is merged or overwritten silently.',
+              )}
             </Alert>
             <dl className="grid grid-cols-2 gap-2 rounded-xl border border-border p-3 text-sm sm:grid-cols-4">
-              <div>
-                <dt className="text-text-secondary">Children</dt>
-                <dd className="font-semibold">{restorePreview.summary.children}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Growth records</dt>
-                <dd className="font-semibold">{restorePreview.summary.growthRecords}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Products</dt>
-                <dd className="font-semibold">{restorePreview.summary.medicationProducts}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Configurations</dt>
-                <dd className="font-semibold">{restorePreview.summary.clinicalConfigs}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Medication records</dt>
-                <dd className="font-semibold">{restorePreview.summary.medicationRecords}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Episodes</dt>
-                <dd className="font-semibold">{restorePreview.summary.illnessEpisodes}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Audit events</dt>
-                <dd className="font-semibold">{restorePreview.summary.auditEvents}</dd>
-              </div>
-              <div>
-                <dt className="text-text-secondary">Schema version</dt>
-                <dd className="font-semibold">{restorePreview.envelope.schemaVersion}</dd>
-              </div>
+              {[
+                [t('Children'), restorePreview.summary.children],
+                [t('Growth records'), restorePreview.summary.growthRecords],
+                [t('Products'), restorePreview.summary.medicationProducts],
+                [t('Configurations'), restorePreview.summary.clinicalConfigs],
+                [t('Medication records'), restorePreview.summary.medicationRecords],
+                [t('Episodes'), restorePreview.summary.illnessEpisodes],
+                [t('Audit events'), restorePreview.summary.auditEvents],
+                [t('Schema version'), restorePreview.envelope.schemaVersion],
+              ].map(([label, value]) => (
+                <div key={String(label)} className="rounded-lg bg-surface-secondary/60 p-2">
+                  <dt className="text-xs text-text-secondary">{label}</dt>
+                  <dd className="font-semibold">{value}</dd>
+                </div>
+              ))}
             </dl>
             <p className="text-xs text-text-secondary">
-              Backup app version {restorePreview.envelope.appVersion} · exported{' '}
-              {formatDisplayDateTime(restorePreview.envelope.exportedAt)} · checksum verified
+              {t('Backup app version')} {restorePreview.envelope.appVersion} · {t('exported')}{' '}
+              {formatDisplayDateTime(restorePreview.envelope.exportedAt)} · {t('checksum verified')}
             </p>
             {restorePreview.warnings.length > 0 ? (
-              <Alert variant="warning" title="Warnings">
+              <Alert variant="warning" title={t('Warnings')}>
                 <ul className="list-disc pl-4">
                   {restorePreview.warnings.map((warning, index) => (
                     <li key={index}>{warning}</li>
@@ -483,37 +521,31 @@ export function SettingsPage() {
         ) : null}
       </Dialog>
 
-      <Dialog
+      <ConfirmationDialog
         open={confirmClearOpen}
         onOpenChange={setConfirmClearOpen}
-        title="Clear all local data?"
-        description="This cannot be undone."
-        footer={
-          <>
-            <Button variant="outline" onClick={() => setConfirmClearOpen(false)} disabled={busy}>
-              Cancel
-            </Button>
-            <Button variant="danger" onClick={() => void confirmClearAll()} disabled={busy}>
-              Clear all data
-            </Button>
-          </>
-        }
+        title={t('Clear all local data?')}
+        description={t('This cannot be undone.')}
+        confirmLabel={t('Clear all data')}
+        tone="danger"
+        busy={busy}
+        onConfirm={() => void confirmClearAll()}
       >
-        <Alert variant="danger" title="Permanent deletion">
+        <Alert variant="danger" title={t('Permanent deletion')}>
           <p className="flex items-start gap-2">
             <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <span>
-              All children, growth records, medication products, clinical configurations,
-              medication records, episodes and audit events will be permanently deleted from this
-              device.
+              {t(
+                'All children, growth records, medication products, clinical configurations, medication records, episodes and audit events will be permanently deleted from this device.',
+              )}
             </span>
           </p>
         </Alert>
         <p className="mt-3 flex items-center gap-2 text-xs text-text-secondary">
           <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-          Export a JSON backup before clearing data.
+          {t('Export a JSON backup before clearing data.')}
         </p>
-      </Dialog>
+      </ConfirmationDialog>
     </div>
   );
 }

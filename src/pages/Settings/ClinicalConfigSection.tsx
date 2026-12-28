@@ -1,6 +1,17 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Archive, History, Pencil, Plus, RotateCcw, ShieldCheck, Trash2 } from 'lucide-react';
+import {
+  Archive,
+  Download,
+  History,
+  Package,
+  Pencil,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 
 import {
   deleteDraftConfig,
@@ -27,6 +38,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   FORMULATION_LABELS,
   MEDICATION_LABELS,
@@ -35,7 +48,15 @@ import {
 } from '@/types/domain';
 import { formatDisplayDate } from '@/utils/date';
 import { getErrorMessage } from '@/utils/errors';
-import { formatDoseRule } from '@/utils/format';
+import {
+  catalogueTemplate,
+  importCatalogue,
+  parseCatalogueText,
+  type CataloguePreview,
+} from '@/services/catalogue.service';
+import { importBundledCatalogue } from '@/services/bundledCatalogue.service';
+import { downloadTextFile, formatDoseRule } from '@/utils/format';
+import { useI18n } from '@/i18n';
 
 interface ConfirmState {
   title: string;
@@ -45,6 +66,7 @@ interface ConfirmState {
 }
 
 export function ClinicalConfigSection() {
+  const { t } = useI18n();
   const products =
     useLiveQuery(() => listProducts(true), [], [] as MedicationProduct[]) ?? [];
   const configs =
@@ -63,6 +85,66 @@ export function ClinicalConfigSection() {
   const [auditTarget, setAuditTarget] = useState<ClinicalMedicationConfig | null>(null);
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null);
   const [confirmError, setConfirmError] = useState('');
+  const catalogueInputRef = useRef<HTMLInputElement>(null);
+  const [cataloguePreview, setCataloguePreview] = useState<CataloguePreview | null>(null);
+  const [catalogueError, setCatalogueError] = useState('');
+  const [catalogueMessage, setCatalogueMessage] = useState('');
+  const [catalogueErrors, setCatalogueErrors] = useState<string[]>([]);
+  const [catalogueBusy, setCatalogueBusy] = useState(false);
+  const [productQuery, setProductQuery] = useState('');
+
+  const handleCatalogueFile = async (file: File | undefined) => {
+    setCatalogueError('');
+    setCatalogueMessage('');
+    setCatalogueErrors([]);
+    if (!file) return;
+    setCatalogueBusy(true);
+    try {
+      const text = await file.text();
+      setCataloguePreview(parseCatalogueText(text));
+    } catch (err) {
+      setCatalogueError(getErrorMessage(err));
+    } finally {
+      setCatalogueBusy(false);
+      if (catalogueInputRef.current) catalogueInputRef.current.value = '';
+    }
+  };
+
+  const handleBundledImport = async () => {
+    setCatalogueError('');
+    setCatalogueMessage('');
+    setCatalogueErrors([]);
+    setCatalogueBusy(true);
+    try {
+      const result = await importBundledCatalogue();
+      setCatalogueErrors(result.errors);
+      setCatalogueMessage(
+        `Bundled Malaysian catalogue: imported ${result.productsCreated} product(s) and ${result.draftConfigsCreated} DRAFT configuration(s). Skipped ${result.productsSkipped} existing product(s) and ${result.draftConfigsSkipped} existing draft(s). No configuration is ACTIVE; verify and activate drafts and create configurations from each product leaflet.`,
+      );
+    } catch (err) {
+      setCatalogueError(getErrorMessage(err));
+    } finally {
+      setCatalogueBusy(false);
+    }
+  };
+
+  const confirmCatalogueImport = async () => {
+    if (!cataloguePreview) return;
+    setCatalogueError('');
+    setCatalogueBusy(true);
+    try {
+      const result = await importCatalogue(cataloguePreview.catalogue);
+      setCataloguePreview(null);
+      setCatalogueErrors(result.errors);
+      setCatalogueMessage(
+        `Imported ${result.productsCreated} product(s) and ${result.draftConfigsCreated} DRAFT configuration(s). Skipped ${result.productsSkipped} existing product(s) and ${result.draftConfigsSkipped} existing draft(s). No configuration is ACTIVE; verify and activate each draft before calculation.`,
+      );
+    } catch (err) {
+      setCatalogueError(getErrorMessage(err));
+    } finally {
+      setCatalogueBusy(false);
+    }
+  };
 
   const runSimpleAction = async (action: () => Promise<void>) => {
     setError('');
@@ -90,13 +172,28 @@ export function ClinicalConfigSection() {
     }
   };
 
+  const normalizedQuery = productQuery.trim().toLowerCase();
+  const visibleProducts = normalizedQuery
+    ? products.filter((product) =>
+        [
+          productDisplayName(product),
+          product.brandName ?? '',
+          product.registrationNumber ?? '',
+          MEDICATION_LABELS[product.medicationId],
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(normalizedQuery),
+      )
+    : products;
+
   return (
     <section id="clinical" className="scroll-mt-20">
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <CardTitle className="text-lg">Clinical configuration management</CardTitle>
+              <CardTitle className="text-lg">{t('Clinical configuration management')}</CardTitle>
               <CardDescription>
                 Create medication products and versioned clinical rules, verify them against a
                 reliable source, and activate them. The application ships with no ACTIVE
@@ -104,30 +201,100 @@ export function ClinicalConfigSection() {
                 RETIRED.
               </CardDescription>
             </div>
-            <Button
-              onClick={() => {
-                setEditingProduct(undefined);
-                setProductDialogOpen(true);
-              }}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add product
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={catalogueBusy}
+                onClick={() => void handleBundledImport()}
+              >
+                <Package className="h-4 w-4" aria-hidden="true" />
+                {t('Bundled catalogue')}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  downloadTextFile(
+                    'childcare-catalogue-template.json',
+                    catalogueTemplate(),
+                    'application/json',
+                  )
+                }
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {t('Catalogue template')}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={catalogueBusy}
+                onClick={() => catalogueInputRef.current?.click()}
+              >
+                <Upload className="h-4 w-4" aria-hidden="true" />
+                {t('Import catalogue')}
+              </Button>
+              <input
+                ref={catalogueInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="visually-hidden"
+                aria-label={t('Select product catalogue file')}
+                onChange={(event) => void handleCatalogueFile(event.target.files?.[0])}
+              />
+              <Button
+                onClick={() => {
+                  setEditingProduct(undefined);
+                  setProductDialogOpen(true);
+                }}
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                {t('Add product')}
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
           {error ? <Alert variant="danger">{error}</Alert> : null}
+          {catalogueError ? <Alert variant="danger">{catalogueError}</Alert> : null}
+          {catalogueMessage ? (
+            <Alert variant="success" title={t('Catalogue import complete')}>
+              {catalogueMessage}
+            </Alert>
+          ) : null}
+          {catalogueErrors.length > 0 ? (
+            <Alert variant="warning" title="Some catalogue entries were skipped">
+              <ul className="list-disc pl-4">
+                {catalogueErrors.map((message, index) => (
+                  <li key={index}>{message}</li>
+                ))}
+              </ul>
+            </Alert>
+          ) : null}
+
+          {products.length > 0 ? (
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="product-search">{t('Search products')}</Label>
+              <Input
+                id="product-search"
+                type="search"
+                value={productQuery}
+                onChange={(event) => setProductQuery(event.target.value)}
+                placeholder={t('Search brand, KKM number or medication')}
+              />
+            </div>
+          ) : null}
 
           {products.length === 0 ? (
-            <Alert variant="info" title="No medication products yet">
-              Add the exact product you use (brand, formulation, labelled concentration and
-              measurement increment), then create a draft clinical configuration for that product.
-              Medication calculators remain disabled until a configuration is verified and
-              activated.
+            <Alert variant="info" title={t('No medication products yet')}>
+              {t('Add the exact product you use (brand, formulation, labelled concentration and measurement increment), then create a draft clinical configuration for that product. Medication calculators remain disabled until a configuration is verified and activated.')}
             </Alert>
           ) : (
             <div className="flex flex-col gap-4">
-              {products.map((product) => {
+              {visibleProducts.length === 0 ? (
+                <p className="text-sm text-text-secondary">No products match this search.</p>
+              ) : null}
+              {visibleProducts.map((product) => {
                 const productConfigs = configs
                   .filter((config) => config.productId === product.id)
                   .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -151,6 +318,9 @@ export function ClinicalConfigSection() {
                           {FORMULATION_LABELS[product.formulation]} · {product.concentrationMg} mg /{' '}
                           {product.concentrationVolumeMl} ml · increment{' '}
                           {product.measurementIncrementMl} ml
+                          {product.registrationNumber
+                            ? ` · KKM ${product.registrationNumber}`
+                            : ''}
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -171,10 +341,11 @@ export function ClinicalConfigSection() {
                             <Button
                               size="sm"
                               disabled={busy}
+                              aria-label={`New draft configuration for ${productDisplayName(product)}`}
                               onClick={() => setConfigDialog({ product })}
                             >
                               <Plus className="h-4 w-4" aria-hidden="true" />
-                              New draft configuration
+                              {t('New draft configuration')}
                             </Button>
                             <Button
                               variant="ghost"
@@ -187,7 +358,7 @@ export function ClinicalConfigSection() {
                               }
                             >
                               <Archive className="h-4 w-4" aria-hidden="true" />
-                              Archive
+                              {t('Archive')}
                             </Button>
                           </>
                         ) : null}
@@ -216,11 +387,11 @@ export function ClinicalConfigSection() {
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div className="min-w-0">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="font-medium">Version {config.version}</span>
+                                    <span className="font-medium">{t('Version')} {config.version}</span>
                                     <ConfigStatusBadge status={config.status} />
                                   </div>
                                   <p className="mt-1 text-sm text-text-secondary">
-                                    Rule: {formatDoseRule(config.doseRule)}
+                                    {t('Rule:')} {formatDoseRule(config.doseRule)}
                                   </p>
                                   <p className="text-xs text-text-secondary">
                                     Created {formatDisplayDate(config.createdAt.slice(0, 10))}
@@ -243,15 +414,16 @@ export function ClinicalConfigSection() {
                                         }
                                       >
                                         <Pencil className="h-4 w-4" aria-hidden="true" />
-                                        Edit draft
+                                        {t('Edit draft')}
                                       </Button>
                                       <Button
                                         size="sm"
                                         disabled={busy}
+                                        aria-label={`Verify configuration v${config.version} for ${productDisplayName(product)}`}
                                         onClick={() => setVerifyTarget(config)}
                                       >
                                         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                                        Verify
+                                        {t('Verify')}
                                       </Button>
                                       <Button
                                         variant="ghost"
@@ -271,7 +443,7 @@ export function ClinicalConfigSection() {
                                         }
                                       >
                                         <Trash2 className="h-4 w-4" aria-hidden="true" />
-                                        Delete
+                                        {t('Delete')}
                                       </Button>
                                     </>
                                   ) : null}
@@ -281,10 +453,11 @@ export function ClinicalConfigSection() {
                                       <Button
                                         size="sm"
                                         disabled={busy}
+                                        aria-label={`Activate configuration v${config.version} for ${productDisplayName(product)}`}
                                         onClick={() => setActivateTarget(config)}
                                       >
                                         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                                        Activate
+                                        {t('Activate')}
                                       </Button>
                                       <Button
                                         variant="outline"
@@ -297,7 +470,7 @@ export function ClinicalConfigSection() {
                                         }
                                       >
                                         <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                                        Return to draft
+                                        {t('Return to draft')}
                                       </Button>
                                     </>
                                   ) : null}
@@ -319,7 +492,7 @@ export function ClinicalConfigSection() {
                                         })
                                       }
                                     >
-                                      Retire
+                                      {t('Retire')}
                                     </Button>
                                   ) : null}
 
@@ -335,7 +508,7 @@ export function ClinicalConfigSection() {
                                       }
                                     >
                                       <Plus className="h-4 w-4" aria-hidden="true" />
-                                      Duplicate as draft
+                                      {t('Duplicate as draft')}
                                     </Button>
                                   ) : null}
 
@@ -345,7 +518,7 @@ export function ClinicalConfigSection() {
                                     onClick={() => setAuditTarget(config)}
                                   >
                                     <History className="h-4 w-4" aria-hidden="true" />
-                                    History
+                                    {t('History')}
                                   </Button>
                                 </div>
                               </div>
@@ -416,6 +589,62 @@ export function ClinicalConfigSection() {
       />
 
       <Dialog
+        open={Boolean(cataloguePreview)}
+        onOpenChange={(open) => {
+          if (!open) setCataloguePreview(null);
+        }}
+        title={t('Import product catalogue')}
+        description="Review the catalogue before importing. Products are created or matched; configurations are always imported as DRAFT."
+        size="lg"
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setCataloguePreview(null)} disabled={catalogueBusy}>
+              Cancel
+            </Button>
+            <Button onClick={() => void confirmCatalogueImport()} disabled={catalogueBusy}>
+              {catalogueBusy ? t('Importing…') : t('Import products and drafts')}
+            </Button>
+          </>
+        }
+      >
+        {cataloguePreview ? (
+          <div className="flex flex-col gap-3">
+            <Alert variant="warning" title="DRAFT only">
+              Every configuration in the catalogue is imported with status DRAFT. It cannot
+              calculate doses until you verify and activate it. Nothing is activated automatically.
+            </Alert>
+            <dl className="grid grid-cols-2 gap-2 rounded-xl border border-border p-3 text-sm">
+              <div>
+                <dt className="text-text-secondary">{t('Products')}</dt>
+                <dd className="font-semibold">{cataloguePreview.summary.products}</dd>
+              </div>
+              <div>
+                <dt className="text-text-secondary">{t('Draft configurations')}</dt>
+                <dd className="font-semibold">{cataloguePreview.summary.draftConfigs}</dd>
+              </div>
+            </dl>
+            {cataloguePreview.catalogue.notes ? (
+              <p className="text-sm text-text-secondary">{cataloguePreview.catalogue.notes}</p>
+            ) : null}
+            <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
+              {cataloguePreview.catalogue.products.map((item, index) => (
+                <li key={index}>
+                  {item.brandName?.trim() || '(no brand name)'} —{' '}
+                  {MEDICATION_LABELS[item.medicationId]} · {item.concentrationMg} mg /{' '}
+                  {item.concentrationVolumeMl} ml · increment {item.measurementIncrementMl} ml
+                  {item.registrationNumber ? ` · KKM ${item.registrationNumber}` : ''}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-text-secondary">
+              Products already present with the same KKM registration number or identical label
+              details are skipped and reused.
+            </p>
+          </div>
+        ) : null}
+      </Dialog>
+
+      <Dialog
         open={Boolean(confirmState)}
         onOpenChange={(open) => {
           if (!open) {
@@ -428,15 +657,15 @@ export function ClinicalConfigSection() {
         footer={
           <>
             <Button variant="outline" onClick={() => setConfirmState(null)}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button variant="danger" onClick={() => void executeConfirm()} disabled={busy}>
-              {confirmState?.confirmLabel ?? 'Confirm'}
+              {confirmState?.confirmLabel ? t(confirmState.confirmLabel) : t('Confirm')}
             </Button>
           </>
         }
       >
-        {confirmError ? <Alert variant="danger">{confirmError}</Alert> : <p className="text-sm text-text-secondary">Confirm this action to continue.</p>}
+        {confirmError ? <Alert variant="danger">{confirmError}</Alert> : <p className="text-sm text-text-secondary">{t('Confirm this action to continue.')}</p>}
       </Dialog>
     </section>
   );

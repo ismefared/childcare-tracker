@@ -19,16 +19,18 @@ import { listEpisodes } from '@/database/repositories/episodes.repo';
 import { listGrowthByChild } from '@/database/repositories/growth.repo';
 import { listMedicationRecords } from '@/database/repositories/medication.repo';
 import { useSelectedChild } from '@/app/providers/SelectedChildProvider';
+import { FormField } from '@/components/common/FormField';
+import { PageHeader } from '@/components/common/PageHeader';
+import { SectionCard } from '@/components/common/SectionCard';
 import { ConfirmAdministrationDialog } from '@/components/medication/ConfirmAdministrationDialog';
 import { ConfigStatusBadge } from '@/components/medication/StatusBadge';
 import { Alert } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonClasses } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
+import { useI18n } from '@/i18n';
 import {
   availabilityMessage,
   calculateMedication,
@@ -57,30 +59,14 @@ import { getErrorMessage } from '@/utils/errors';
 import { getEmergencyNote } from '@/utils/preferences';
 import { formatDoseRule } from '@/utils/format';
 
-function describeLimit(absolute?: number, perKg?: number): string {
-  const parts: string[] = [];
-  if (absolute !== undefined) parts.push(`${absolute} mg`);
-  if (perKg !== undefined) parts.push(`${perKg} mg/kg`);
-  return parts.length > 0 ? parts.join(' · ') : 'Not configured';
-}
-
-function describeRange(min?: number, max?: number, unit = ''): string {
-  if (min === undefined && max === undefined) return 'Not restricted';
-  if (min !== undefined && max !== undefined) return `${min}–${max} ${unit}`.trim();
-  if (min !== undefined) return `≥ ${min} ${unit}`.trim();
-  return `≤ ${max} ${unit}`.trim();
-}
-
 export function MedicationCalculatorPage() {
   const { productId = '' } = useParams();
   const { selectedChild } = useSelectedChild();
-  // Remounts inner state whenever the product or selected child changes.
-  return (
-    <MedicationCalculatorInner key={`${productId}:${selectedChild?.id ?? 'none'}`} />
-  );
+  return <MedicationCalculatorInner key={`${productId}:${selectedChild?.id ?? 'none'}`} />;
 }
 
 function MedicationCalculatorInner() {
+  const { t } = useI18n();
   const { productId = '' } = useParams();
   const { selectedChild } = useSelectedChild();
   const childId = selectedChild?.id ?? '';
@@ -133,21 +119,34 @@ function MedicationCalculatorInner() {
     return () => clearInterval(interval);
   }, []);
 
+  const describeLimit = (absolute?: number, perKg?: number): string => {
+    const parts: string[] = [];
+    if (absolute !== undefined) parts.push(`${absolute} mg`);
+    if (perKg !== undefined) parts.push(`${perKg} mg/kg`);
+    return parts.length > 0 ? parts.join(' · ') : t('Not configured');
+  };
+  const describeRange = (min?: number, max?: number, unit = ''): string => {
+    if (min === undefined && max === undefined) return t('Not restricted');
+    if (min !== undefined && max !== undefined) return `${min}–${max} ${unit}`.trim();
+    if (min !== undefined) return `≥ ${min} ${unit}`.trim();
+    return `≤ ${max} ${unit}`.trim();
+  };
+
   if (!selectedChild) {
     return (
       <div>
         <Link to="/medication" className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to medications
+          {t('Back to medications')}
         </Link>
         <div className="mt-4">
           <EmptyState
-            icon={<Syringe className="h-10 w-10" aria-hidden="true" />}
-            title="No child selected"
-            description="Create a child profile before using the dosage calculator."
+            icon={<Syringe className="h-7 w-7" aria-hidden="true" />}
+            title={t('No child selected')}
+            description={t('Create a child profile before using the dosage calculator.')}
             action={
               <Link to="/children" className={buttonClasses()}>
-                Go to children
+                {t('Go to children')}
               </Link>
             }
           />
@@ -157,7 +156,7 @@ function MedicationCalculatorInner() {
   }
 
   if (product === undefined) {
-    return <p className="text-sm text-text-secondary">Loading product…</p>;
+    return <p className="text-sm text-text-secondary">{t('Loading product…')}</p>;
   }
 
   if (product === null) {
@@ -165,16 +164,16 @@ function MedicationCalculatorInner() {
       <div>
         <Link to="/medication" className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to medications
+          {t('Back to medications')}
         </Link>
         <div className="mt-4">
           <EmptyState
-            icon={<ShieldAlert className="h-10 w-10" aria-hidden="true" />}
-            title="Product not found"
-            description="This medication product is not present in the local database."
+            icon={<ShieldAlert className="h-7 w-7" aria-hidden="true" />}
+            title={t('Product not found')}
+            description={t('This medication product is not present in the local database.')}
             action={
               <Link to="/medication" className={buttonClasses()}>
-                Back to medications
+                {t('Back to medications')}
               </Link>
             }
           />
@@ -305,545 +304,519 @@ function MedicationCalculatorInner() {
     }
   };
 
+  const emergencyNote = getEmergencyNote();
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <div>
         <Link to="/medication" className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to medications
+          {t('Back to medications')}
         </Link>
       </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-            {MEDICATION_LABELS[product.medicationId]} dosage calculator
-          </h1>
-          <p className="mt-1 text-sm text-text-secondary">
-            {product.brandName ? `${product.brandName} · ` : ''}
-            {product.concentrationMg} mg / {product.concentrationVolumeMl} ml ·{' '}
-            {MEDICATION_LABELS[product.medicationId]} for {selectedChild.name}
-          </p>
-        </div>
-        <Link
-          to="/settings#clinical"
-          className={buttonClasses({ variant: 'outline', size: 'sm' })}
-        >
-          <Settings2 className="h-4 w-4" aria-hidden="true" />
-          Clinical configurations
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow={t('Safety-critical module')}
+        title={t('{{medication}} dosage calculator', {
+          medication: t(MEDICATION_LABELS[product.medicationId]),
+        })}
+        description={`${product.brandName ? `${product.brandName} · ` : ''}${product.concentrationMg} mg / ${product.concentrationVolumeMl} ml · ${t(MEDICATION_LABELS[product.medicationId])} · ${selectedChild.name}`}
+        actions={
+          <Link to="/settings#clinical" className={buttonClasses({ variant: 'outline', size: 'md' })}>
+            <Settings2 className="h-4 w-4" aria-hidden="true" />
+            {t('Clinical configurations')}
+          </Link>
+        }
+      />
 
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
-      <Alert variant="danger" title="Emergency guidance">
+      <Alert variant="danger" title={t('Emergency guidance')}>
         <p>
-          If you suspect an overdose, or the child has difficulty breathing, is unconscious, has a
-          seizure, or has a severe allergic reaction, seek urgent medical assessment or emergency
-          services immediately.
+          {t(
+            'If you suspect an overdose, or the child has difficulty breathing, is unconscious, has a seizure, or has a severe allergic reaction, seek urgent medical assessment or emergency services immediately.',
+          )}
         </p>
-        {getEmergencyNote() ? <p className="mt-1">Emergency note: {getEmergencyNote()}</p> : null}
+        {emergencyNote ? (
+          <p className="mt-1 font-medium">
+            {t('Emergency note:')} {emergencyNote}
+          </p>
+        ) : null}
       </Alert>
 
       {!activeConfig ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Calculation unavailable</CardTitle>
-            <CardDescription>
-              Product: {product.brandName ?? MEDICATION_LABELS[product.medicationId]} ·{' '}
-              {product.concentrationMg} mg / {product.concentrationVolumeMl} ml
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Alert variant="warning">{availabilityMessage(availability)}</Alert>
-            {configs.length > 0 ? (
-              <ul className="flex flex-col gap-2">
-                {configs.map((config) => (
-                  <li
-                    key={config.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3 text-sm"
-                  >
-                    <span>
-                      Version {config.version} · {formatDoseRule(config.doseRule)}
-                    </span>
-                    <ConfigStatusBadge status={config.status} />
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            <p className="text-sm text-text-secondary">
-              To enable calculation, create a product configuration in Settings, verify every value
-              against the product leaflet or a healthcare professional, and activate it. The
-              application never substitutes a generic formula.
-            </p>
-            <Link
-              to="/settings#clinical"
-              className={buttonClasses({ variant: 'primary', className: 'self-start' })}
-            >
-              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-              Open clinical configuration
-            </Link>
-          </CardContent>
-        </Card>
+        <SectionCard
+          title={t('Calculation unavailable')}
+          description={`${t('Product')}: ${product.brandName ?? t(MEDICATION_LABELS[product.medicationId])} · ${product.concentrationMg} mg / ${product.concentrationVolumeMl} ml`}
+        >
+          <Alert variant="warning">{t(availabilityMessage(availability))}</Alert>
+          {configs.length > 0 ? (
+            <ul className="flex flex-col gap-2">
+              {configs.map((config) => (
+                <li
+                  key={config.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3 text-sm"
+                >
+                  <span>
+                    {t('Version')} {config.version} · {formatDoseRule(config.doseRule)}
+                  </span>
+                  <ConfigStatusBadge status={config.status} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="text-sm leading-relaxed text-text-secondary">
+            {t(
+              'To enable calculation, create a product configuration in Settings, verify every value against the product leaflet or a healthcare professional, and activate it. The application never substitutes a generic formula.',
+            )}
+          </p>
+          <Link
+            to="/settings#clinical"
+            className={buttonClasses({ variant: 'primary', className: 'self-start' })}
+          >
+            <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+            {t('Open clinical configuration')}
+          </Link>
+        </SectionCard>
       ) : (
         <>
-          <Card>
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle>Active clinical configuration</CardTitle>
-                <Badge variant="success">Version {activeConfig.version}</Badge>
+          <SectionCard
+            title={t('Active clinical configuration')}
+            description={`${activeConfig.productName} · ${t('verified')} ${activeConfig.verifiedBy} · ${
+              activeConfig.verifiedAt
+                ? formatDisplayDate(activeConfig.verifiedAt.slice(0, 10))
+                : t('date not recorded')
+            }`}
+            actions={<Badge variant="success">{t('Version')} {activeConfig.version}</Badge>}
+          >
+            <dl className="grid gap-x-5 gap-y-3 rounded-xl bg-surface-secondary/50 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Dose rule')}</dt>
+                <dd className="mt-0.5 font-medium">{formatDoseRule(activeConfig.doseRule)}</dd>
               </div>
-              <CardDescription>
-                {activeConfig.productName} · verified {activeConfig.verifiedBy} ·{' '}
-                {activeConfig.verifiedAt
-                  ? formatDisplayDate(activeConfig.verifiedAt.slice(0, 10))
-                  : 'date not recorded'}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="text-text-secondary">Dose rule</dt>
-                  <dd className="font-medium">{formatDoseRule(activeConfig.doseRule)}</dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Concentration</dt>
-                  <dd className="font-medium">
-                    {activeConfig.concentrationMg} mg / {activeConfig.concentrationVolumeMl} ml (
-                    {(
-                      activeConfig.concentrationMg / activeConfig.concentrationVolumeMl
-                    ).toFixed(2)}{' '}
-                    mg/ml)
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Measurement increment</dt>
-                  <dd className="font-medium">{activeConfig.measurementIncrementMl} ml</dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Cumulative window</dt>
-                  <dd className="font-medium">
-                    {activeConfig.cumulativeWindow === 'ROLLING_24H'
-                      ? 'Rolling 24 hours'
-                      : 'Calendar day'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Age range</dt>
-                  <dd className="font-medium">
-                    {describeRange(
-                      activeConfig.minimumAgeMonths,
-                      activeConfig.maximumAgeMonths,
-                      'months',
-                    )}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Weight range</dt>
-                  <dd className="font-medium">
-                    {weightBasedRule
-                      ? describeRange(activeConfig.minimumWeightKg, activeConfig.maximumWeightKg, 'kg')
-                      : 'Not applied for this rule'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Maximum single dose</dt>
-                  <dd className="font-medium">
-                    {describeLimit(
-                      activeConfig.maximumSingleDoseMg,
-                      activeConfig.maximumSingleDoseMgPerKg,
-                    )}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Maximum daily dose</dt>
-                  <dd className="font-medium">
-                    {describeLimit(
-                      activeConfig.maximumDailyDoseMg,
-                      activeConfig.maximumDailyDoseMgPerKg,
-                    )}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Minimum interval</dt>
-                  <dd className="font-medium">
-                    {activeConfig.minimumIntervalHours !== undefined
-                      ? `${activeConfig.minimumIntervalHours} hours`
-                      : 'Not configured'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-text-secondary">Maximum administrations per window</dt>
-                  <dd className="font-medium">
-                    {activeConfig.maximumAdministrationsPerDay ?? 'Not configured'}
-                  </dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="text-text-secondary">Clinical reference</dt>
-                  <dd className="font-medium">
-                    {activeConfig.clinicalReference || 'Not recorded'} —{' '}
-                    {activeConfig.referenceVersion || 'version not recorded'} (
-                    {activeConfig.verificationMethod?.replace(/_/g, ' ').toLowerCase() ??
-                      'verification method not recorded'}
-                    )
-                  </dd>
-                </div>
-              </dl>
-            </CardContent>
-          </Card>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Concentration')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {activeConfig.concentrationMg} mg / {activeConfig.concentrationVolumeMl} ml (
+                  {(activeConfig.concentrationMg / activeConfig.concentrationVolumeMl).toFixed(2)} mg/ml)
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Measurement increment')}</dt>
+                <dd className="mt-0.5 font-medium">{activeConfig.measurementIncrementMl} ml</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Cumulative window')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {activeConfig.cumulativeWindow === 'ROLLING_24H'
+                    ? t('Rolling 24 hours')
+                    : t('Calendar day')}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Age range')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {describeRange(activeConfig.minimumAgeMonths, activeConfig.maximumAgeMonths, t('months'))}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Weight range')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {weightBasedRule
+                    ? describeRange(activeConfig.minimumWeightKg, activeConfig.maximumWeightKg, 'kg')
+                    : t('Not applied for this rule')}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Maximum single dose')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {describeLimit(activeConfig.maximumSingleDoseMg, activeConfig.maximumSingleDoseMgPerKg)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Maximum daily dose')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {describeLimit(activeConfig.maximumDailyDoseMg, activeConfig.maximumDailyDoseMgPerKg)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Minimum interval')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {activeConfig.minimumIntervalHours !== undefined
+                    ? t('{{hours}} hours', { hours: activeConfig.minimumIntervalHours })
+                    : t('Not configured')}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-text-secondary">{t('Maximum administrations per window')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {activeConfig.maximumAdministrationsPerDay ?? t('Not configured')}
+                </dd>
+              </div>
+              <div className="sm:col-span-2 lg:col-span-3">
+                <dt className="text-xs text-text-secondary">{t('Clinical reference')}</dt>
+                <dd className="mt-0.5 font-medium">
+                  {activeConfig.clinicalReference || t('Not recorded')} —{' '}
+                  {activeConfig.referenceVersion || t('version not recorded')} (
+                  {activeConfig.verificationMethod?.replace(/_/g, ' ').toLowerCase() ??
+                    t('verification method not recorded')}
+                  )
+                </dd>
+              </div>
+            </dl>
+          </SectionCard>
 
           {nextEligible ? (
-            <Alert variant="info" title="Next eligible dose">
-              The minimum dosing interval of {activeConfig.minimumIntervalHours} hours has not yet
-              elapsed since the last administration at{' '}
-              {nextEligible.lastAdministeredAt
-                ? formatDisplayDateTime(nextEligible.lastAdministeredAt)
-                : '—'}
-              . Next eligible time:{' '}
-              <strong>{formatDisplayDateTime(nextEligible.nextTime.toISOString())}</strong> (in{' '}
-              {Math.max(
-                1,
-                Math.ceil((nextEligible.nextTime.getTime() - now.getTime()) / 60_000),
-              )}{' '}
-              minutes).
+            <Alert variant="info" title={t('Next eligible dose')}>
+              {t(
+                'The minimum dosing interval of {{hours}} hours has not yet elapsed since the last administration at {{time}}. Next eligible time: {{next}} (in {{minutes}} minutes).',
+                {
+                  hours: activeConfig.minimumIntervalHours ?? 0,
+                  time: nextEligible.lastAdministeredAt
+                    ? formatDisplayDateTime(nextEligible.lastAdministeredAt)
+                    : '—',
+                  next: formatDisplayDateTime(nextEligible.nextTime.toISOString()),
+                  minutes: Math.max(
+                    1,
+                    Math.ceil((nextEligible.nextTime.getTime() - now.getTime()) / 60_000),
+                  ),
+                },
+              )}
             </Alert>
           ) : null}
 
-          <div className="grid gap-4 lg:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Weight and age</CardTitle>
-                <CardDescription>
-                  {weightBasedRule
-                    ? 'This weight-based rule requires a weight from a saved growth measurement.'
-                    : 'This rule is based on age or a fixed dose. Weight is not required.'}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {weightBasedRule ? (
-                  growth.length === 0 ? (
-                    <Alert variant="danger">
-                      No growth measurement exists for {selectedChild.name}. Add a weight
-                      measurement before calculating this weight-based dose.{' '}
-                      <Link to="/growth" className="underline">
-                        Go to growth tracking
-                      </Link>
-                    </Alert>
-                  ) : (
-                    <>
-                      <div className="flex flex-col gap-1.5">
-                        <Label htmlFor="weight-record">Weight measurement to use</Label>
-                        <Select
-                          id="weight-record"
-                          value={selectedGrowth?.id ?? ''}
-                          onChange={(event) => {
-                            setWeightRecordId(event.target.value);
-                            setAcknowledgeStale(false);
-                          }}
-                        >
-                          {[...growth].reverse().map((record) => (
-                            <option key={record.id} value={record.id}>
-                              {formatDisplayDate(record.measuredAt)} — {record.weightKg} kg
-                            </option>
-                          ))}
-                        </Select>
-                      </div>
-                      {selectedGrowth ? (
-                        <p className="text-sm">
-                          Using <strong>{selectedGrowth.weightKg} kg</strong>, measured{' '}
-                          {formatDisplayDate(selectedGrowth.measuredAt)}.
+          <div className="grid gap-5 lg:grid-cols-2">
+            <SectionCard
+              title={t('Weight and age')}
+              description={
+                weightBasedRule
+                  ? t('This weight-based rule requires a weight from a saved growth measurement.')
+                  : t('This rule is based on age or a fixed dose. Weight is not required.')
+              }
+            >
+              {weightBasedRule ? (
+                growth.length === 0 ? (
+                  <Alert variant="danger">
+                    {t('No growth measurement exists for {{name}}. Add a weight measurement before calculating this weight-based dose.', {
+                      name: selectedChild.name,
+                    })}{' '}
+                    <Link to="/growth" className="font-semibold underline">
+                      {t('Go to growth tracking')}
+                    </Link>
+                  </Alert>
+                ) : (
+                  <>
+                    <FormField label={t('Weight measurement to use')} htmlFor="weight-record">
+                      <Select
+                        id="weight-record"
+                        value={selectedGrowth?.id ?? ''}
+                        onChange={(event) => {
+                          setWeightRecordId(event.target.value);
+                          setAcknowledgeStale(false);
+                        }}
+                      >
+                        {[...growth].reverse().map((record) => (
+                          <option key={record.id} value={record.id}>
+                            {formatDisplayDate(record.measuredAt)} — {record.weightKg} kg
+                          </option>
+                        ))}
+                      </Select>
+                    </FormField>
+                    {selectedGrowth ? (
+                      <p className="text-sm">
+                        {t('Using {{weight}} kg, measured {{date}}.', {
+                          weight: selectedGrowth.weightKg,
+                          date: formatDisplayDate(selectedGrowth.measuredAt),
+                        })}
+                      </p>
+                    ) : null}
+                    {staleInfo ? (
+                      <Alert variant="warning" title={t('Weight measurement is old')}>
+                        <p>
+                          {t('This weight was measured {{days}} days ago. Confirm it is still appropriate to use.', {
+                            days: staleInfo.days,
+                          })}
                         </p>
-                      ) : null}
-                      {staleInfo ? (
-                        <Alert variant="warning" title="Weight measurement is old">
-                          <p>
-                            This weight was measured {staleInfo.days} days ago. Confirm it is still
-                            appropriate to use.
-                          </p>
-                          <label className="mt-2 flex items-start gap-2 text-sm">
-                            <input
-                              type="checkbox"
-                              className="mt-0.5 h-4 w-4"
-                              checked={acknowledgeStale}
-                              onChange={(event) => setAcknowledgeStale(event.target.checked)}
-                            />
-                            <span>
-                              I confirm this weight may still be used for the calculation.
-                            </span>
-                          </label>
-                        </Alert>
-                      ) : null}
-                    </>
-                  )
-                ) : (
-                  <p className="text-sm text-text-secondary">
-                    Latest weight:{' '}
-                    {latestGrowth
-                      ? `${latestGrowth.weightKg} kg (${formatDisplayDate(latestGrowth.measuredAt)})`
-                      : 'not recorded'}
-                    . The dose is resolved from the configured{' '}
-                    {activeConfig.doseRule.type === 'AGE_BAND' ? 'age bands' : 'fixed dose'} using
-                    the child's exact age.
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Safety screening</CardTitle>
-                <CardDescription>
-                  Select any applicable screening items. BLOCK items prevent calculation; WARN
-                  items require acknowledgement and remain in the result warnings.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {activeConfig.contraindications.length === 0 ? (
-                  <p className="text-sm text-text-secondary">
-                    No screening items are configured for this product. Review the product leaflet
-                    and the child's medical history before use.
-                  </p>
-                ) : (
-                  <ul className="flex flex-col gap-2">
-                    {activeConfig.contraindications.map((item) => (
-                      <li key={item.code}>
-                        <label className="flex min-h-11 items-start gap-3 rounded-xl border border-border p-3 text-sm">
+                        <label className="mt-2 flex items-start gap-2 text-sm">
                           <input
                             type="checkbox"
-                            className="mt-1 h-4 w-4"
-                            checked={selectedCodes.includes(item.code)}
-                            onChange={() => toggleCode(item.code)}
+                            className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
+                            checked={acknowledgeStale}
+                            onChange={(event) => setAcknowledgeStale(event.target.checked)}
                           />
-                          <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
-                            <span>{item.label}</span>
-                            <Badge variant={item.severity === 'BLOCK' ? 'danger' : 'warning'}>
-                              {item.severity === 'BLOCK' ? 'Blocks calculation' : 'Warning'}
-                            </Badge>
-                          </span>
+                          <span>{t('I confirm this weight may still be used for the calculation.')}</span>
                         </label>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </CardContent>
-            </Card>
+                      </Alert>
+                    ) : null}
+                  </>
+                )
+              ) : (
+                <p className="text-sm leading-relaxed text-text-secondary">
+                  {latestGrowth
+                    ? t(
+                        'Latest weight: {{weight}} kg ({{date}}). The dose is resolved from the configured {{rule}} using the child\'s exact age.',
+                        {
+                          weight: latestGrowth.weightKg,
+                          date: formatDisplayDate(latestGrowth.measuredAt),
+                          rule:
+                            activeConfig.doseRule.type === 'AGE_BAND'
+                              ? t('age bands')
+                              : t('fixed dose'),
+                        },
+                      )
+                    : t(
+                        'Latest weight: not recorded. The dose is resolved from the configured {{rule}} using the child\'s exact age.',
+                        {
+                          rule:
+                            activeConfig.doseRule.type === 'AGE_BAND'
+                              ? t('age bands')
+                              : t('fixed dose'),
+                        },
+                      )}
+                </p>
+              )}
+            </SectionCard>
+
+            <SectionCard
+              title={t('Safety screening')}
+              description={t(
+                'Select any applicable screening items. BLOCK items prevent calculation; WARN items require acknowledgement and remain in the result warnings.',
+              )}
+            >
+              {activeConfig.contraindications.length === 0 ? (
+                <p className="text-sm text-text-secondary">
+                  {t('No screening items are configured for this product. Review the product leaflet and the child\'s medical history before use.')}
+                </p>
+              ) : (
+                <ul className="flex flex-col gap-2">
+                  {activeConfig.contraindications.map((item) => (
+                    <li key={item.code}>
+                      <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-border p-3 text-sm hover:bg-surface-secondary/50">
+                        <input
+                          type="checkbox"
+                          className="mt-1 h-4 w-4 accent-[var(--primary)]"
+                          checked={selectedCodes.includes(item.code)}
+                          onChange={() => toggleCode(item.code)}
+                        />
+                        <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
+                          <span>{item.label}</span>
+                          <Badge variant={item.severity === 'BLOCK' ? 'danger' : 'warning'}>
+                            {item.severity === 'BLOCK' ? t('Blocks calculation') : t('Warning')}
+                          </Badge>
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </SectionCard>
           </div>
 
-          <div>
-            <Button
-              onClick={() => void handleCalculate()}
-              disabled={busy}
-              size="lg"
-              className="w-full sm:w-auto"
-            >
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={() => void handleCalculate()} disabled={busy} size="lg" className="w-full sm:w-auto">
               <Calculator className="h-5 w-5" aria-hidden="true" />
-              {busy ? 'Calculating…' : 'Calculate dose'}
+              {busy ? t('Calculating…') : t('Calculate dose')}
             </Button>
+            <p className="text-xs text-text-secondary">
+              {t('Calculation does not administer medication.')}
+            </p>
           </div>
 
           {calc && !calc.result.ok ? (
-            <Alert variant="danger" title="Calculation blocked">
+            <Alert variant="danger" title={t('Calculation blocked')}>
               <p>{calc.result.message}</p>
               {calc.result.code === 'WEIGHT_STALE_CONFIRMATION_REQUIRED' ? (
                 <p className="mt-1">
-                  Tick the confirmation checkbox in the Weight and age section, then calculate
-                  again.
+                  {t('Tick the confirmation checkbox in the Weight and age section, then calculate again.')}
                 </p>
               ) : null}
               {calc.result.earliestEligibleAt ? (
                 <p className="mt-1">
-                  Earliest eligible time:{' '}
+                  {t('Earliest eligible time:')}{' '}
                   <strong>{formatDisplayDateTime(calc.result.earliestEligibleAt)}</strong>.
                 </p>
               ) : null}
-              <p className="mt-1 text-xs opacity-80">Reference: {calc.result.code}</p>
+              <p className="mt-1 text-xs opacity-80">{t('Reference:')} {calc.result.code}</p>
             </Alert>
           ) : null}
 
           {calc && calc.result.ok ? (
-            <Card className="border-primary/40">
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle>Calculated result</CardTitle>
-                  <Badge variant="primary">Configuration v{calc.result.configVersion}</Badge>
+            <SectionCard
+              title={t('Calculated result')}
+              description={t(
+                'Calculated for {{name}}. This is a calculation record only and is not an administration.',
+                { name: selectedChild.name },
+              )}
+              className="border-primary/35"
+              actions={<Badge variant="primary">{t('Configuration')} v{calc.result.configVersion}</Badge>}
+            >
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-primary/25 bg-primary-50 p-4 dark:bg-primary-100">
+                  <p className="text-sm font-medium text-primary-dark dark:text-primary">{t('Dose')}</p>
+                  <p className="mt-1 text-[30px] font-bold leading-tight text-primary-dark dark:text-primary">
+                    {calc.result.doseMg} mg
+                  </p>
+                  <p className="mt-1 text-xs text-text-secondary">
+                    {t('Unrounded value (audit):')} {calc.result.doseMgUnrounded} mg
+                  </p>
                 </div>
-                <CardDescription>
-                  Calculated for {selectedChild.name}. This is a calculation record only and is not
-                  an administration.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl bg-secondary p-4">
-                    <p className="text-sm text-text-secondary">Dose</p>
-                    <p className="text-3xl font-bold text-primary-dark dark:text-primary">
-                      {calc.result.doseMg} mg
-                    </p>
-                    <p className="mt-1 text-xs text-text-secondary">
-                      Unrounded value (audit): {calc.result.doseMgUnrounded} mg
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-secondary p-4">
-                    <p className="text-sm text-text-secondary">Volume to measure</p>
-                    <p className="text-3xl font-bold text-primary-dark dark:text-primary">
-                      {calc.result.volumeMl} ml
-                    </p>
-                    <p className="mt-1 text-xs text-text-secondary">
-                      Unrounded volume: {calc.result.volumeMlUnrounded} ml · rounded down to{' '}
-                      {activeConfig.measurementIncrementMl} ml increments
-                    </p>
-                  </div>
+                <div className="rounded-2xl border border-primary/25 bg-primary-50 p-4 dark:bg-primary-100">
+                  <p className="text-sm font-medium text-primary-dark dark:text-primary">
+                    {t('Volume to measure')}
+                  </p>
+                  <p className="mt-1 text-[30px] font-bold leading-tight text-primary-dark dark:text-primary">
+                    {calc.result.volumeMl} ml
+                  </p>
+                  <p className="mt-1 text-xs text-text-secondary">
+                    {t('Unrounded volume: {{volume}} ml · rounded down to {{increment}} ml increments', {
+                      volume: calc.result.volumeMlUnrounded,
+                      increment: activeConfig.measurementIncrementMl,
+                    })}
+                  </p>
                 </div>
+              </div>
 
-                <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
-                  <div>
-                    <dt className="text-text-secondary">Age at calculation</dt>
-                    <dd className="font-medium">
-                      {calc.result.age.years} yr {calc.result.age.months} mo {calc.result.age.days}{' '}
-                      d ({calc.result.ageMonths.toFixed(2)} months)
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-text-secondary">Weight used</dt>
-                    <dd className="font-medium">
-                      {calc.result.weightKg !== undefined
-                        ? `${calc.result.weightKg} kg (measured ${calc.result.weightMeasuredAt ? formatDisplayDate(calc.result.weightMeasuredAt) : '—'})`
-                        : 'Not required for this rule'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-text-secondary">Dose rule</dt>
-                    <dd className="font-medium">{calc.result.ruleType}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-text-secondary">Cumulative dose already recorded</dt>
-                    <dd className="font-medium">
-                      {calc.result.existingDailyDoseMg} mg
-                      {calc.result.dailyLimitMg !== undefined
-                        ? ` of ${calc.result.dailyLimitMg.toFixed(2)} mg limit`
-                        : ''}
-                    </dd>
-                  </div>
-                </dl>
+              <dl className="grid gap-x-5 gap-y-3 rounded-xl bg-surface-secondary/50 p-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-text-secondary">{t('Age at calculation')}</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {t('{{years}} yr {{months}} mo {{days}} d ({{exact}} months)', {
+                      years: calc.result.age.years,
+                      months: calc.result.age.months,
+                      days: calc.result.age.days,
+                      exact: calc.result.ageMonths.toFixed(2),
+                    })}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-text-secondary">{t('Weight used')}</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {calc.result.weightKg !== undefined
+                      ? `${calc.result.weightKg} kg (${t('measured')} ${calc.result.weightMeasuredAt ? formatDisplayDate(calc.result.weightMeasuredAt) : '—'})`
+                      : t('Not required for this rule')}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-text-secondary">{t('Dose rule')}</dt>
+                  <dd className="mt-0.5 font-medium">{calc.result.ruleType}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-text-secondary">{t('Cumulative dose already recorded')}</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {calc.result.existingDailyDoseMg} mg
+                    {calc.result.dailyLimitMg !== undefined
+                      ? ` ${t('of')} ${calc.result.dailyLimitMg.toFixed(2)} mg ${t('limit')}`
+                      : ''}
+                  </dd>
+                </div>
+              </dl>
 
-                {calc.result.warnings.length > 0 ? (
-                  <div className="flex flex-col gap-2">
-                    {calc.result.warnings.map((warning, index) => (
-                      <Alert key={`${warning}-${index}`} variant="warning">
-                        {warning}
-                      </Alert>
-                    ))}
-                  </div>
-                ) : null}
-              </CardContent>
-            </Card>
+              {calc.result.warnings.length > 0 ? (
+                <div className="flex flex-col gap-2">
+                  {calc.result.warnings.map((warning, index) => (
+                    <Alert key={`${warning}-${index}`} variant="warning">
+                      {warning}
+                    </Alert>
+                  ))}
+                </div>
+              ) : null}
+            </SectionCard>
           ) : null}
 
           {calc && calc.result.ok && !savedRecord ? (
-            <Card>
-              <CardHeader>
-                <CardTitle>Save calculation record</CardTitle>
-                <CardDescription>
-                  Saving stores the calculation snapshot (product, concentration, weight, age,
-                  configuration version). It does not mark the medication as administered.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="calc-episode">Link to illness episode (optional)</Label>
-                    <Select
-                      id="calc-episode"
-                      value={episodeId}
-                      onChange={(event) => setEpisodeId(event.target.value)}
-                    >
-                      <option value="">No episode linked</option>
-                      {episodes.map((episode) => (
-                        <option key={episode.id} value={episode.id}>
-                          {formatDisplayDate(episode.startDate)}
-                          {episode.endDate ? ` – ${formatDisplayDate(episode.endDate)}` : ' (ongoing)'}
-                          {episode.symptoms && episode.symptoms.length > 0
-                            ? ` · ${episode.symptoms.join(', ')}`
-                            : ''}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="calc-notes">Notes (optional)</Label>
-                    <Input
-                      id="calc-notes"
-                      value={notes}
-                      onChange={(event) => setNotes(event.target.value)}
-                      placeholder="e.g. fever noted"
-                    />
-                  </div>
-                </div>
-                <Button onClick={() => void handleSave()} disabled={busy}>
-                  <Save className="h-4 w-4" aria-hidden="true" />
-                  {busy ? 'Saving…' : 'Save calculation (not yet administered)'}
-                </Button>
-              </CardContent>
-            </Card>
+            <SectionCard
+              title={t('Save calculation record')}
+              description={t(
+                'Saving stores the calculation snapshot (product, concentration, weight, age, configuration version). It does not mark the medication as administered.',
+              )}
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <FormField label={t('Link to illness episode (optional)')} htmlFor="calc-episode">
+                  <Select
+                    id="calc-episode"
+                    value={episodeId}
+                    onChange={(event) => setEpisodeId(event.target.value)}
+                  >
+                    <option value="">{t('No episode linked')}</option>
+                    {episodes.map((episode) => (
+                      <option key={episode.id} value={episode.id}>
+                        {formatDisplayDate(episode.startDate)}
+                        {episode.endDate ? ` – ${formatDisplayDate(episode.endDate)}` : ` (${t('ongoing')})`}
+                        {episode.symptoms && episode.symptoms.length > 0
+                          ? ` · ${episode.symptoms.join(', ')}`
+                          : ''}
+                      </option>
+                    ))}
+                  </Select>
+                </FormField>
+                <FormField label={t('Notes (optional)')} htmlFor="calc-notes">
+                  <Input
+                    id="calc-notes"
+                    value={notes}
+                    onChange={(event) => setNotes(event.target.value)}
+                    placeholder={t('e.g. fever noted')}
+                  />
+                </FormField>
+              </div>
+              <Button onClick={() => void handleSave()} disabled={busy}>
+                <Save className="h-4 w-4" aria-hidden="true" />
+                {busy ? t('Saving…') : t('Save calculation (not yet administered)')}
+              </Button>
+            </SectionCard>
           ) : null}
 
           {savedRecord ? (
-            <Card>
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle>Saved record</CardTitle>
-                  <Badge
-                    variant={savedRecord.status === 'ADMINISTERED' ? 'success' : 'primary'}
-                  >
-                    {savedRecord.status.replace(/_/g, ' ')}
-                  </Badge>
-                </div>
-                <CardDescription>
-                  Saved at {formatDisplayDateTime(savedRecord.calculatedAt)}. Confirmation of
-                  administration is a separate action.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                {savedRecord.status === 'ADMINISTERED' ? (
-                  <Alert variant="success" title="Administration confirmed">
-                    Recorded as administered at{' '}
-                    {savedRecord.administeredAt
+            <SectionCard
+              title={t('Saved record')}
+              description={t('Saved at {{date}}. Confirmation of administration is a separate action.', {
+                date: formatDisplayDateTime(savedRecord.calculatedAt),
+              })}
+              actions={
+                <Badge variant={savedRecord.status === 'ADMINISTERED' ? 'success' : 'primary'}>
+                  {t(savedRecord.status === 'ADMINISTERED' ? 'Administered' : savedRecord.status === 'CALCULATED' ? 'Calculated only' : savedRecord.status === 'NOT_ADMINISTERED' ? 'Not administered' : 'Cancelled')}
+                </Badge>
+              }
+            >
+              {savedRecord.status === 'ADMINISTERED' ? (
+                <Alert variant="success" title={t('Administration confirmed')}>
+                  {t('Recorded as administered at {{time}} · {{dose}} mg / {{volume}} ml. This administration now counts toward cumulative dose limits.', {
+                    time: savedRecord.administeredAt
                       ? formatDisplayDateTime(savedRecord.administeredAt)
-                      : '—'}{' '}
-                    · {savedRecord.administeredDoseMg} mg / {savedRecord.administeredVolumeMl} ml.
-                    This administration now counts toward cumulative dose limits.
-                  </Alert>
-                ) : savedRecord.status === 'CALCULATED' ? (
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      onClick={() => {
-                        setAdminTarget(savedRecord);
-                        setAdminOpen(true);
-                      }}
-                    >
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      Confirm administered
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={() => void handleMarkNotAdministered()}
-                    >
-                      <Clock className="h-4 w-4" aria-hidden="true" />
-                      Mark not administered
-                    </Button>
-                    <Button variant="ghost" onClick={() => void handleCancelRecord()}>
-                      <Ban className="h-4 w-4" aria-hidden="true" />
-                      Cancel record
-                    </Button>
-                  </div>
-                ) : (
-                  <Alert variant="info">
-                    Status: {savedRecord.status.replace(/_/g, ' ')}. This record is not counted as
-                    an administration.
-                  </Alert>
-                )}
-              </CardContent>
-            </Card>
+                      : '—',
+                    dose: savedRecord.administeredDoseMg ?? '—',
+                    volume: savedRecord.administeredVolumeMl ?? '—',
+                  })}
+                </Alert>
+              ) : savedRecord.status === 'CALCULATED' ? (
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    onClick={() => {
+                      setAdminTarget(savedRecord);
+                      setAdminOpen(true);
+                    }}
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    {t('Confirm administered')}
+                  </Button>
+                  <Button variant="outline" onClick={() => void handleMarkNotAdministered()}>
+                    <Clock className="h-4 w-4" aria-hidden="true" />
+                    {t('Mark not administered')}
+                  </Button>
+                  <Button variant="ghost" onClick={() => void handleCancelRecord()}>
+                    <Ban className="h-4 w-4" aria-hidden="true" />
+                    {t('Cancel record')}
+                  </Button>
+                </div>
+              ) : (
+                <Alert variant="info">
+                  {t('Status: {{status}}. This record is not counted as an administration.', {
+                    status: t(
+                      savedRecord.status === 'NOT_ADMINISTERED' ? 'Not administered' : 'Cancelled',
+                    ),
+                  })}
+                </Alert>
+              )}
+            </SectionCard>
           ) : null}
         </>
       )}

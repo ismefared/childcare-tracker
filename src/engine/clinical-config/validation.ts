@@ -293,37 +293,42 @@ export function validateConfigForActivation(config: ClinicalMedicationConfig): s
     errors.push('Verification method is required.');
   }
 
-  const hasDailyLimit =
-    config.maximumDailyDoseMg !== undefined || config.maximumDailyDoseMgPerKg !== undefined;
-  if (!hasDailyLimit) {
-    errors.push('A maximum daily dose or maximum daily dose per kg is required.');
-  }
+  // PRESCRIBED_ONLY never calculates a dose, so numeric dose limits and dosing
+  // frequency are not applicable; it can be activated to communicate "follow the
+  // prescription" instead of falling back to a generic unavailable message.
+  if (config.doseRule.type !== 'PRESCRIBED_ONLY') {
+    const hasDailyLimit =
+      config.maximumDailyDoseMg !== undefined || config.maximumDailyDoseMgPerKg !== undefined;
+    if (!hasDailyLimit) {
+      errors.push('A maximum daily dose or maximum daily dose per kg is required.');
+    }
 
-  const needsSingleLimit = config.doseRule.type === 'MG_PER_KG';
-  if (
-    needsSingleLimit &&
-    config.maximumSingleDoseMg === undefined &&
-    config.maximumSingleDoseMgPerKg === undefined
-  ) {
-    errors.push('A maximum single dose is required for MG_PER_KG rules.');
-  }
+    const needsSingleLimit = config.doseRule.type === 'MG_PER_KG';
+    if (
+      needsSingleLimit &&
+      config.maximumSingleDoseMg === undefined &&
+      config.maximumSingleDoseMgPerKg === undefined
+    ) {
+      errors.push('A maximum single dose is required for MG_PER_KG rules.');
+    }
 
-  if (
-    config.minimumIntervalHours === undefined &&
-    config.maximumAdministrationsPerDay === undefined
-  ) {
-    errors.push('A minimum dosing interval or maximum administrations per day is required.');
-  }
+    if (
+      config.minimumIntervalHours === undefined &&
+      config.maximumAdministrationsPerDay === undefined
+    ) {
+      errors.push('A minimum dosing interval or maximum administrations per day is required.');
+    }
 
-  const weightBasedLimit =
-    config.maximumSingleDoseMgPerKg !== undefined ||
-    config.maximumDailyDoseMgPerKg !== undefined;
-  if (
-    weightBasedLimit &&
-    config.doseRule.type !== 'MG_PER_KG' &&
-    config.doseRule.type !== 'WEIGHT_BAND'
-  ) {
-    errors.push('Weight-based limits require a weight-based dose rule.');
+    const weightBasedLimit =
+      config.maximumSingleDoseMgPerKg !== undefined ||
+      config.maximumDailyDoseMgPerKg !== undefined;
+    if (
+      weightBasedLimit &&
+      config.doseRule.type !== 'MG_PER_KG' &&
+      config.doseRule.type !== 'WEIGHT_BAND'
+    ) {
+      errors.push('Weight-based limits require a weight-based dose rule.');
+    }
   }
 
   return errors;

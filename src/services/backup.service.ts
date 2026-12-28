@@ -70,6 +70,7 @@ const medicationProductSchema = z.object({
   id: z.string().min(1),
   medicationId: canonicalIngredientSchema,
   brandName: z.string().optional(),
+  registrationNumber: z.string().optional(),
   activeIngredient: canonicalIngredientSchema,
   formulation: formulationSchema,
   concentrationMg: z.number(),

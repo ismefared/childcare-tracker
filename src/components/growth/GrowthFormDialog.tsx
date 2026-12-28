@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { useI18n } from '@/i18n';
 
 const schema = z.object({
   measuredAt: z
@@ -70,6 +71,7 @@ export function GrowthFormDialog({
   record,
   onSaved,
 }: GrowthFormDialogProps) {
+  const { t } = useI18n();
   const formId = useId();
   const [serverError, setServerError] = useState('');
   const {
@@ -106,19 +108,19 @@ export function GrowthFormDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={record ? 'Correct measurement' : 'Add growth measurement'}
+      title={record ? t('Correct measurement') : t('Add growth measurement')}
       description={
         record
-          ? 'Corrections are recorded with an audit trail. Historical values are never overwritten silently.'
-          : 'Each measurement is saved as a new historical record.'
+          ? t('Corrections are recorded with an audit trail. Historical values are never overwritten silently.')
+          : t('Each measurement is saved as a new historical record.')
       }
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : 'Save measurement'}
+            {isSubmitting ? t('Saving…') : t('Save measurement')}
           </Button>
         </>
       }
@@ -127,7 +129,7 @@ export function GrowthFormDialog({
         {serverError ? <Alert variant="danger">{serverError}</Alert> : null}
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="growth-date">Measurement date</Label>
+          <Label htmlFor="growth-date">{t('Measurement date')}</Label>
           <Input
             id="growth-date"
             type="date"
@@ -142,7 +144,7 @@ export function GrowthFormDialog({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="growth-weight">Weight (kg)</Label>
+            <Label htmlFor="growth-weight">{t('Weight (kg)')}</Label>
             <Input
               id="growth-weight"
               type="number"
@@ -157,7 +159,7 @@ export function GrowthFormDialog({
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="growth-height">Height / length (cm, optional)</Label>
+            <Label htmlFor="growth-height">{t('Height / length (cm, optional)')}</Label>
             <Input
               id="growth-height"
               type="number"
@@ -174,15 +176,15 @@ export function GrowthFormDialog({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="growth-type">Measurement type</Label>
+          <Label htmlFor="growth-type">{t('Measurement type')}</Label>
           <Select id="growth-type" {...register('measurementType')}>
-            <option value="RECUMBENT_LENGTH">Recumbent length (lying down)</option>
-            <option value="STANDING_HEIGHT">Standing height</option>
+            <option value="RECUMBENT_LENGTH">{t('Recumbent length (lying down)')}</option>
+            <option value="STANDING_HEIGHT">{t('Standing height')}</option>
           </Select>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="growth-notes">Notes (optional)</Label>
+          <Label htmlFor="growth-notes">{t('Notes (optional)')}</Label>
           <Textarea id="growth-notes" rows={2} {...register('notes')} />
         </div>
       </form>

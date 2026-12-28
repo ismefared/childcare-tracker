@@ -162,6 +162,20 @@ describe('clinical configuration validation', () => {
     );
   });
 
+  it('allows activation of PRESCRIBED_ONLY rules without numeric dose limits', () => {
+    const prescribedOnly = makeActiveConfig({
+      status: 'VERIFIED',
+      doseRule: { type: 'PRESCRIBED_ONLY' },
+      maximumSingleDoseMg: undefined,
+      maximumSingleDoseMgPerKg: undefined,
+      maximumDailyDoseMg: undefined,
+      maximumDailyDoseMgPerKg: undefined,
+      minimumIntervalHours: undefined,
+      maximumAdministrationsPerDay: undefined,
+    });
+    expect(validateConfigForActivation(prescribedOnly)).toEqual([]);
+  });
+
   it('detects product snapshot drift', () => {
     const product = makeProduct();
     const config = makeActiveConfig();

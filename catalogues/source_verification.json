@@ -1,0 +1,1804 @@
+{
+  "source": "NPRA QUEST3+ public product leaflet URLs (quest3plus.bpfk.gov.my)",
+  "verifiedAt": "2026-12-28T02:10:29Z",
+  "total": 99,
+  "accessibleCount": 99,
+  "textVerifiedCount": 98,
+  "failedCount": 1,
+  "elapsedSeconds": 10.0,
+  "products": [
+    {
+      "registrationNumber": "MAL04125482AZ",
+      "brandName": "YSP Ibuprofen Suspension 20mg/ml",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/68/pharma/225507/V_111164_20250825_160230_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 290334,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 6118,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL05041840XZ",
+      "brandName": "Panadol Children Suspension 120mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/665/pharma/233794/V_121161_20260623_143130_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 216834,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 8516,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL06091363XZ",
+      "brandName": "Dyna Paracetamol Suspension (Pink)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/770/pharma/233940/V_87241_20240131_155501_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 98102,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6880,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL06121057XZ",
+      "brandName": "Kidz PCM 250 Suspension ( Strawberry )",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/234101/V_7433_20170717_060851_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 597744,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 4988,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL07010955XZ",
+      "brandName": "Kidz PCM 250 Suspension ( Orange )",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/234121/V_7434_20170717_063409_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 597744,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 4988,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL07010961AZ",
+      "brandName": "Nufen Suspension 100mg/5ml",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/637/pharma/226610/V_97312_20240828_171731_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 265739,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 6441,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL07010979AZ",
+      "brandName": "Winofen Suspension 2%w/v (Orange)",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/226677/V_105970_20250509_152753_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 158500,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 9087,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL07050225XZ",
+      "brandName": "Avadol suspension 250 mg/5ml (Orange)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/6917/pharma/234201/V_41053_20200316_110244_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 345058,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6328,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL07050226XZ",
+      "brandName": "Avadol suspension 250 mg/5ml (Strawberry)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/6917/pharma/234203/V_41045_20200316_111814_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 345058,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6328,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL07082838ACZ",
+      "brandName": "Bugesic Oral Suspension 100MG/5ML",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/479/pharma/226022/V_38448_20210111_121048_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 104447,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 17150,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL08042445AZ",
+      "brandName": "Brufen Suspension 100mg/5ml",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/511/pharma/211013/V_110055_20250729_174501_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 171371,
+      "isPdf": true,
+      "pages": 11,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 29863,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL08080407AZ",
+      "brandName": "Winofen Suspension 2%w/v (Strawberry)",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/227376/V_105974_20250509_153045_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 158500,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 9087,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL08111799AZ",
+      "brandName": "Cetiz syrup 0.1% w/v",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/6917/pharma/227371/V_42260_20200430_153859_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 138585,
+      "isPdf": true,
+      "pages": 4,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 9457,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL08111834XZ",
+      "brandName": "Uphamol 120 Infant Syrup 120mg/5ml (Strawberry)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/487/pharma/234385/V_48472_20210428_000146_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 105948,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7773,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL09051539AZ",
+      "brandName": "CETIHIS SYRUP 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/691/pharma/227216/V_109566_20250825_105755_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 264971,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 10084,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL10012447AZ",
+      "brandName": "EVOFEN SUSPENSION 100MG/5ML",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/599/pharma/227917/V_7866_20170712_140042_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 53958,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 6826,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL12055023AZ",
+      "brandName": "Ceritec Syrup 1mg/ml",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/68/pharma/58616/V_104956_20250801_144453_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 136214,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 4607,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL15095032XZ",
+      "brandName": "hovid-Paracetamol Suspension 250mg/5ml (Sugar Free)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/716/pharma/77717/V_52903_20210524_173241_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 139105,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6653,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL16025025X",
+      "brandName": "hovid-Paracetamol Syrup 120mg/5ml (Sugar Free)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/716/pharma/75826/V_114196_20260204_103525_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 226751,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "textCharacters": 8066,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL17035030AZ",
+      "brandName": "Alatrol Syrup 5mg/5ml",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/691/pharma/79796/V_81739_20250304_171710_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 271463,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 10810,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL18016054AZ",
+      "brandName": "RICAM SYRUP 5mg/5ml",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/716/pharma/79872/V_71402_20230313_083521_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 121523,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 7066,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL18016081XZ",
+      "brandName": "Paracap Paracetamol 120mg/5ml Oral Suspension",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/30414/pharma/73640/p_22_201609151449071780.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 652981,
+      "isPdf": true,
+      "pages": 4,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6180,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL18046127XZ",
+      "brandName": "Acetamol Syrup 120mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/17898/pharma/505094/V_69862_20220921_182257_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 421044,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 9274,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL18086096XZ",
+      "brandName": "AVAMOL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/18710/pharma/509570/V_90406_20240521_103035_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 360076,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6694,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL18121001AZ",
+      "brandName": "Nurofen for Children Orange Sugar Free Suspension 200mg/5ml",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/125/pharma/77848/p_350_201707201203037780.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 210861,
+      "isPdf": true,
+      "pages": 6,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 27741,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19056014XCZ",
+      "brandName": "Biogesic 250mg/5mL Suspension (Strawberry)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/791/pharma/516216/516216_20190315_191342_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 254372,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 8334,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19056128XCZ",
+      "brandName": "Biogesic 120mg/5mL Suspension (Strawberry)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/791/pharma/515238/515238_20190408_164106_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 137832,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 8144,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19116027XZ",
+      "brandName": "Lotemp Kids Suspension 120mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/691/pharma/520547/520547_20191018_170406_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 90388,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "textCharacters": 7600,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19910340XZ",
+      "brandName": "REDAMOL 120 SYRUP",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/3918/pharma/230358/V_4457_20170707_002016_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 591673,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "textCharacters": 10327,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19910341XZ",
+      "brandName": "REDON SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/3918/pharma/230356/V_11067_20171019_074125_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 4515693,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "textCharacters": 9478,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19910342XZ",
+      "brandName": "REDON SYRUP 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/3918/pharma/230357/V_11146_20171019_082111_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 611708,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "textCharacters": 10526,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19910654XZ",
+      "brandName": "DYNAMOL SYRUP 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/770/pharma/230336/V_122511_20260710_112554_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 313154,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6384,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19911138XZ",
+      "brandName": "PARMOL 120 SYRUP",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/716/pharma/230207/V_92168_20240412_111855_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 326219,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 5216,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19911139XZ",
+      "brandName": "Medicare+ Meditamol Suspension 250mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/716/pharma/230235/V_110229_20251125_094725_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 25541,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7865,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19911434XZ",
+      "brandName": "AXCEL PARACETAMOL 120MG SYRUP (CHERRY)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/650/pharma/230476/V_104216_20250305_104905_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 147172,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7168,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19911435XZ",
+      "brandName": "AXCEL PARACETAMOL-250 SUSPENSION (ORANGE)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/650/pharma/230475/V_49090_20210112_141307_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 390107,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7858,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19911493XZ",
+      "brandName": "Hoemal Oral Suspension 250mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/293/pharma/230470/V_57533_20210928_102600_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 103062,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 5335,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912100XZ",
+      "brandName": "PRITAMOL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/341/pharma/230311/V_44956_20200821_152524_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 114260,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 5796,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912101XZ",
+      "brandName": "Pritamol Syrup 250mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/341/pharma/230310/V_44950_20200821_143327_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 114435,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 5731,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912158XZ",
+      "brandName": "FEPRIL SYRUP 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/6099/pharma/203367/V_119765_20260909_155021_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 139476,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 9020,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912425XZ",
+      "brandName": "DHAMOL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/4556/pharma/231200/V_80215_20230516_180931_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 43501,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 5625,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912686XZ",
+      "brandName": "Uphamol 120 Infant Syrup 120mg/5ml (Orange)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/487/pharma/230497/V_49348_20210622_205412_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 203757,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7290,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912816XZ",
+      "brandName": "WINCEMOL SYRUP 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/230434/V_48228_20210611_114313_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 1164386,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 1,
+      "extraction": "dataset-ocr-fallback",
+      "ocrCharacters": 8820,
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912817XZ",
+      "brandName": "WINPAMOL SYRUP 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/230433/V_109514_20250716_092843_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 561493,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 4827,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912818XZ",
+      "brandName": "MEDACENS PARACETAMOL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/230436/V_57674_20211126_090800_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 638685,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 4846,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912819XZ",
+      "brandName": "WINMOTAN SYRUP PARACETAMOL 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/25137/pharma/230435/V_100774_20241219_123216_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 135898,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 4673,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19912891XZ",
+      "brandName": "PROGESIC-250 SUSPENSION",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/599/pharma/230240/V_95612_20240725_084022_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 203241,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 5015,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19940047XCZ",
+      "brandName": "PAKFARLOO FEVER MIXTURE",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/1616/pharma/231764/V_114732_20251203_075828_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 113533,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6187,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19940171XCZ",
+      "brandName": "PANAMOL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/2910/pharma/230418/V_74544_20221209_145254_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 276908,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 1,
+      "extraction": "dataset-ocr-fallback",
+      "ocrCharacters": 6515,
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19940190XCZ",
+      "brandName": "PANAMOL SYRUP 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/2910/pharma/230416/V_54210_20210804_104909_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 719310,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 1,
+      "extraction": "dataset-ocr-fallback",
+      "ocrCharacters": 13330,
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19940191XCZ",
+      "brandName": "PANAMOL SYRUP 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/479/pharma/230417/V_65988_20220425_084006_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 1054544,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 1,
+      "extraction": "dataset-ocr-fallback",
+      "ocrCharacters": 5958,
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19940225XZ",
+      "brandName": "DYNA PARACETAMOL SUSPENSION",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/770/pharma/231305/V_118210_20260414_112529_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 98102,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6880,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19940550XZ",
+      "brandName": "PARACIL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/779/pharma/231997/V_108036_20250910_171932_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 65004,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7140,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19950273XZ",
+      "brandName": "PARACIL SUSPENSION 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/779/pharma/231959/V_108011_20250828_144029_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 64963,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7116,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19962480XZ",
+      "brandName": "MILI SYRUP 120MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/703/pharma/230224/V_54066_20210518_142235_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 291847,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6342,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19962481XZ",
+      "brandName": "MILI SYRUP 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/703/pharma/230225/V_38320_20200316_160453_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 292287,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6519,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19962482XZ",
+      "brandName": "MILI SUSPENSION 250MG/5ML (RASPBERRY FLAVOUR)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/703/pharma/240341/V_78556_20230329_083409_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 291075,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6204,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19963163AZ",
+      "brandName": "NUROFEN FOR CHILDREN",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/111969/pharma/221991/V_109689_20250721_205832_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 216153,
+      "isPdf": true,
+      "pages": 4,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 20105,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19984404AZ",
+      "brandName": "IBUFEN SYRUP",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/770/pharma/221506/V_84874_20231019_150953_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 522759,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 7378,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19990569AZ",
+      "brandName": "BIFEN SUSPENSION 100MG/5ML",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/4556/pharma/223009/V_80453_20230523_112131_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 45396,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 7921,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19991446XZ",
+      "brandName": "AXCEL PARACETAMOL-250 SUSPENSION (STRAWBERRY)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/650/pharma/233021/V_86156_20231102_122923_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 79738,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7859,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19991447XZ",
+      "brandName": "Uphamol 250 Suspension 250mg/5ml (Orange)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/487/pharma/233175/V_60516_20220203_140740_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 416415,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7481,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19991448XZ",
+      "brandName": "Uphamol 250 Suspension 250mg/5ml (Fruity)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/487/pharma/233176/V_61421_20220203_135248_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 322636,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7481,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL19993051XZ",
+      "brandName": "PORO SUSPENSION 250MG/5ML (STRAWBERRY FLAVOUR)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/68/pharma/233224/V_106510_20250502_122731_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 219504,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6040,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20000068AZ",
+      "brandName": "PRUFEN ORAL SUSPENSION 100mg/5ml",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/527/pharma/224032/V_82879_20230729_234014_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 157919,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 9863,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20000739ARZ",
+      "brandName": "ZYRTEC 1MG/ML ORAL SOLUTION",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/724/pharma/210679/V_91469_20240402_082433_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 268852,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 11447,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20002268AZ",
+      "brandName": "AXCEL IBUPROFEN PAEDIATRIC SYRUP 100MG/5ML",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/650/pharma/223896/V_22119_20181012_065302_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 1350589,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 0,
+      "extraction": "dataset-ocr-fallback",
+      "ocrCharacters": 6904,
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20020881AZ",
+      "brandName": "PHARMANIAGA CETIRIZINE ORAL SOLUTION 0.1% W/V",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/465/pharma/225171/V_120587_20260623_095604_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 209903,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 9068,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20021146AZ",
+      "brandName": "ADEZIO ORAL SOLUTION 1MG/ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/599/pharma/225177/V_50080_20210630_212210_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 61673,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 6497,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20026074XCZ",
+      "brandName": "Fasdol Suspension 250mg/5ml (Orange)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/39220/pharma/523728/523728_20200203_101843_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 344396,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6344,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20026075XCZ",
+      "brandName": "Fasdol Suspension 250mg/5ml (Strawberry)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/39220/pharma/523702/523702_20200131_174940_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 344396,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6344,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20034215AZ",
+      "brandName": "ZERTIN ORAL SOLUTION 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/637/pharma/225268/V_92104_20240409_110826_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 158542,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 6816,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20040212AZ",
+      "brandName": "URTIRIZINE SYRUP 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/527/pharma/225370/V_42896_20210421_213933_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 101984,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 7070,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20040221AZ",
+      "brandName": "SUNIZINE SYRUP 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/561/pharma/225281/V_10922_20190621_151106_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 40290,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 7043,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20040626AZ",
+      "brandName": "XETEC ORAL SOLUTION 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/779/pharma/225296/V_93820_20240530_085713_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 655146,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 1,
+      "extraction": "dataset-ocr-fallback",
+      "ocrCharacters": 4800,
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20040893AZ",
+      "brandName": "AXCEL CETIRIZINE SYRUP 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/650/pharma/225340/V_111180_20250826_092143_D3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 582828,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 4612,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20041179XZ",
+      "brandName": "AXCEL PARACETAMOL 120 (BANANA) SYRUP",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/650/pharma/233782/V_24802_20190701_105309_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 272670,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7139,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20046151XZ",
+      "brandName": "ACTIMOL SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/6099/pharma/524619/V_125299_20261012_124251_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 362543,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 10564,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20046152XZ",
+      "brandName": "PARACAP PARACETAMOL 250MG/5ML ORAL SUSPENSION",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/30414/pharma/522618/V_91996_20250324_154253_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 174752,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7159,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20086020XZ",
+      "brandName": "Panadol Children Suspension 250mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/665/pharma/523348/V_121988_20260625_064149_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 280488,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 8386,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL20142417AEZ",
+      "brandName": "CETIRIZINE SYRUP 5MG/5ML",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/716/pharma/228981/Cetirizine%20Syrup%20Ins.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 847818,
+      "isPdf": true,
+      "pages": 1,
+      "ingredientTermsFound": [],
+      "textCharacters": 0,
+      "extraction": "pdf-text",
+      "ok": false,
+      "accessible": true,
+      "error": "scanned/image-only PDF; online copy accessible but OCR text not available"
+    },
+    {
+      "registrationNumber": "MAL20172991XZ",
+      "brandName": "PORO SUSPENSION 250mg/5ml (ORANGE FLAVOUR)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/68/pharma/242784/V_106686_20250507_102543_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 169990,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "textCharacters": 5116,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL21026037ACZ",
+      "brandName": "Medizine Syrup 5mg/5mL",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/97803/pharma/526338/526338_20201026_084244_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 65546,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 10501,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL21026145XZ",
+      "brandName": "IKOP PARACETAMOL HONEY SUSPENSION 250MG/5ML",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/37603/pharma/509009/509009_20190520_092503_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 475235,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 10238,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL21076022XCZ",
+      "brandName": "AETOS PARACETAMOL 250MG / 5ML SUSPENSION",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/32294/pharma/534940/534940_20210621_135436_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 141836,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7230,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL21116031XZ",
+      "brandName": "Actimol Syrup 120mg/5mL",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/6099/pharma/536119/V_80307_20231004_101947_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 193149,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 10411,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL21116032XCZ",
+      "brandName": "Presmedic Paracetamol Suspension 250mg / 5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/18082/pharma/535722/535722_20210507_134744_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 143142,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7713,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL22016026XZ",
+      "brandName": "Palavo Suspension 120mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/599/pharma/535907/V_115206_20261009_103620_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 63846,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6954,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL22106025XZ",
+      "brandName": "PORO SUSPENSION 250MG/5ML (PINEAPPLE FLAVOUR)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/68/pharma/548991/V_107342_20250523_083508_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 219763,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6291,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL23066032XZ",
+      "brandName": "MILI SUSPENSION 250MG/5ML (ORANGE FLAVOUR)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/703/pharma/551764/551764_20230321_115043_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 289866,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6291,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL24036038XZ",
+      "brandName": "Jardin Kids Paracetamol 120mg/5ml Syrup",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/19596/pharma/563335/563335_20240305_173809_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 227130,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7198,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL24056088ACZ",
+      "brandName": "AVICET SYRUP 0.1%W/V",
+      "medicationId": "CETIRIZINE",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/39220/pharma/555370/V_97351_20240829_154845_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 218750,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "cetirizine"
+      ],
+      "textCharacters": 10374,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26056035XCZ",
+      "brandName": "Biowell Fasmol 250mg/5ml Suspension",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/101169/pharma/577566/V_121389_20260608_162344_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 191424,
+      "isPdf": true,
+      "pages": 3,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6448,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26076016XZ",
+      "brandName": "PALAVO Suspension 250mg/5ml",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/599/pharma/578929/V_125200_20260916_171151_D4.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 146624,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 8179,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26086143XZ",
+      "brandName": "Jardin Panadinol Syrup (Paracetamol 120mg/5ml)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/153854/pharma/582985/582985_20260616_113403_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 242258,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7113,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26096018AZ",
+      "brandName": "GOFEN LIQUIZ (Ibuprofen Suspension 100mg/5ml)",
+      "medicationId": "IBUPROFEN",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/927/pharma/578056/578056_20260612_145834_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 365767,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "ibuprofen"
+      ],
+      "textCharacters": 6827,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26106019XZ",
+      "brandName": "Lotemp Suspension 250 mg/5 mL",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/691/pharma/580168/580168_20260821_144634_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 232567,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7342,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26116164XZ",
+      "brandName": "Jardin Panadinol Suspension (Paracetamol 250mg/5ml)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/153854/pharma/583103/583103_20260921_094447_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 208192,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 6222,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    },
+    {
+      "registrationNumber": "MAL26126017XZ",
+      "brandName": "TEMPCAIRE-250 Suspension (Paracetamol Suspension 250mg/5ml)",
+      "medicationId": "PARACETAMOL",
+      "url": "https://quest3plus.bpfk.gov.my/front-end/attachment/624/pharma/575854/575854_20261116_104547_.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 134602,
+      "isPdf": true,
+      "pages": 2,
+      "ingredientTermsFound": [
+        "paracetamol"
+      ],
+      "textCharacters": 7040,
+      "extraction": "pdf-text",
+      "ok": true,
+      "accessible": true
+    }
+  ]
+}

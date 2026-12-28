@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useI18n } from '@/i18n';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -90,6 +91,7 @@ export function ConfigFormDialog({
   existing,
   onSaved,
 }: ConfigFormDialogProps) {
+  const { t } = useI18n();
   const [ruleType, setRuleType] = useState<DoseRule['type'] | ''>(
     existing?.doseRule.type ?? '',
   );
@@ -284,18 +286,18 @@ export function ConfigFormDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={existing ? `Edit draft configuration v${existing.version}` : 'New draft clinical configuration'}
+      title={existing ? `${t('Edit draft configuration')} v${existing.version}` : t('New draft clinical configuration')}
       description={`${MEDICATION_LABELS[product.medicationId]} · ${
-        product.brandName ?? 'Unnamed product'
+        product.brandName ?? t('Unnamed product')
       } · ${product.concentrationMg} mg / ${product.concentrationVolumeMl} ml`}
       size="lg"
       footer={
         <>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button onClick={() => void submit()} disabled={busy}>
-            {busy ? 'Saving…' : 'Save draft'}
+            {busy ? t('Saving…') : t('Save draft')}
           </Button>
         </>
       }
@@ -309,15 +311,15 @@ export function ConfigFormDialog({
         </Alert>
 
         <section className="flex flex-col gap-2">
-          <h3 className="text-sm font-semibold">Dose rule</h3>
+          <h3 className="text-sm font-semibold">{t('Dose rule')}</h3>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="config-rule-type">Rule type</Label>
+            <Label htmlFor="config-rule-type">{t('Rule type')}</Label>
             <Select
               id="config-rule-type"
               value={ruleType}
               onChange={(event) => setRuleType(event.target.value as DoseRule['type'] | '')}
             >
-              <option value="">Select a dose rule type…</option>
+              <option value="">{t('Select a dose rule type…')}</option>
               {RULE_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
@@ -329,7 +331,7 @@ export function ConfigFormDialog({
           {ruleType === 'MG_PER_KG' ? (
             <>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="config-mg-per-kg">Dose (mg per kg)</Label>
+                <Label htmlFor="config-mg-per-kg">{t('Dose (mg per kg)')}</Label>
                 <Input
                   id="config-mg-per-kg"
                   type="number"
@@ -352,7 +354,7 @@ export function ConfigFormDialog({
                       checked={allowWeightBasedDosing}
                       onChange={(event) => setAllowWeightBasedDosing(event.target.checked)}
                     />
-                    <span>Allow weight-based dosing for cetirizine (requires professional review).</span>
+                    <span>{t('Allow weight-based dosing for cetirizine (requires professional review).')}</span>
                   </label>
                 </div>
               ) : null}
@@ -361,7 +363,7 @@ export function ConfigFormDialog({
 
           {ruleType === 'FIXED' ? (
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-fixed-dose">Fixed dose (mg)</Label>
+              <Label htmlFor="config-fixed-dose">{t('Fixed dose (mg)')}</Label>
               <Input
                 id="config-fixed-dose"
                 type="number"
@@ -381,7 +383,7 @@ export function ConfigFormDialog({
               {weightBands.map((row, index) => (
                 <div key={index} className="grid grid-cols-[1fr_1fr_1fr_auto] items-end gap-2">
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`weight-band-min-${index}`}>Min kg</Label>
+                    <Label htmlFor={`weight-band-min-${index}`}>{t('Min kg')}</Label>
                     <Input
                       id={`weight-band-min-${index}`}
                       type="number"
@@ -393,7 +395,7 @@ export function ConfigFormDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`weight-band-max-${index}`}>Max kg (excl.)</Label>
+                    <Label htmlFor={`weight-band-max-${index}`}>{t('Max kg (excl.)')}</Label>
                     <Input
                       id={`weight-band-max-${index}`}
                       type="number"
@@ -405,7 +407,7 @@ export function ConfigFormDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`weight-band-dose-${index}`}>Dose mg</Label>
+                    <Label htmlFor={`weight-band-dose-${index}`}>{t('Dose mg')}</Label>
                     <Input
                       id={`weight-band-dose-${index}`}
                       type="number"
@@ -436,7 +438,7 @@ export function ConfigFormDialog({
                 onClick={() => setWeightBands((rows) => [...rows, { min: '', max: '', dose: '' }])}
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                Add weight band
+                {t('Add weight band')}
               </Button>
             </div>
           ) : null}
@@ -450,7 +452,7 @@ export function ConfigFormDialog({
               {ageBands.map((row, index) => (
                 <div key={index} className="grid grid-cols-[1fr_1fr_1fr_auto] items-end gap-2">
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`age-band-min-${index}`}>Min months</Label>
+                    <Label htmlFor={`age-band-min-${index}`}>{t('Min months')}</Label>
                     <Input
                       id={`age-band-min-${index}`}
                       type="number"
@@ -460,7 +462,7 @@ export function ConfigFormDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`age-band-max-${index}`}>Max months (excl.)</Label>
+                    <Label htmlFor={`age-band-max-${index}`}>{t('Max months (excl.)')}</Label>
                     <Input
                       id={`age-band-max-${index}`}
                       type="number"
@@ -470,7 +472,7 @@ export function ConfigFormDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`age-band-dose-${index}`}>Dose mg</Label>
+                    <Label htmlFor={`age-band-dose-${index}`}>{t('Dose mg')}</Label>
                     <Input
                       id={`age-band-dose-${index}`}
                       type="number"
@@ -497,7 +499,7 @@ export function ConfigFormDialog({
                 onClick={() => setAgeBands((rows) => [...rows, { min: '', max: '', dose: '' }])}
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                Add age band
+                {t('Add age band')}
               </Button>
             </div>
           ) : null}
@@ -512,10 +514,10 @@ export function ConfigFormDialog({
         </section>
 
         <section className="flex flex-col gap-3">
-          <h3 className="text-sm font-semibold">Eligibility and limits</h3>
+          <h3 className="text-sm font-semibold">{t('Eligibility and limits')}</h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-min-age">Minimum age (months)</Label>
+              <Label htmlFor="config-min-age">{t('Minimum age (months)')}</Label>
               <Input
                 id="config-min-age"
                 type="number"
@@ -525,7 +527,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-age">Maximum age (months)</Label>
+              <Label htmlFor="config-max-age">{t('Maximum age (months)')}</Label>
               <Input
                 id="config-max-age"
                 type="number"
@@ -535,7 +537,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-cumulative-window">Cumulative window</Label>
+              <Label htmlFor="config-cumulative-window">{t('Cumulative window')}</Label>
               <Select
                 id="config-cumulative-window"
                 value={cumulativeWindow}
@@ -543,12 +545,12 @@ export function ConfigFormDialog({
                   setCumulativeWindow(event.target.value as CumulativeWindow)
                 }
               >
-                <option value="ROLLING_24H">Rolling 24 hours</option>
-                <option value="CALENDAR_DAY">Calendar day (local midnight)</option>
+                <option value="ROLLING_24H">{t('Rolling 24 hours')}</option>
+                <option value="CALENDAR_DAY">{t('Calendar day (local midnight)')}</option>
               </Select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-min-weight">Minimum weight (kg)</Label>
+              <Label htmlFor="config-min-weight">{t('Minimum weight (kg)')}</Label>
               <Input
                 id="config-min-weight"
                 type="number"
@@ -558,7 +560,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-weight">Maximum weight (kg)</Label>
+              <Label htmlFor="config-max-weight">{t('Maximum weight (kg)')}</Label>
               <Input
                 id="config-max-weight"
                 type="number"
@@ -568,7 +570,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-single">Maximum single dose (mg)</Label>
+              <Label htmlFor="config-max-single">{t('Maximum single dose (mg)')}</Label>
               <Input
                 id="config-max-single"
                 type="number"
@@ -578,7 +580,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-single-kg">Maximum single dose (mg/kg)</Label>
+              <Label htmlFor="config-max-single-kg">{t('Maximum single dose (mg/kg)')}</Label>
               <Input
                 id="config-max-single-kg"
                 type="number"
@@ -588,7 +590,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-daily">Maximum daily dose (mg)</Label>
+              <Label htmlFor="config-max-daily">{t('Maximum daily dose (mg)')}</Label>
               <Input
                 id="config-max-daily"
                 type="number"
@@ -598,7 +600,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-daily-kg">Maximum daily dose (mg/kg)</Label>
+              <Label htmlFor="config-max-daily-kg">{t('Maximum daily dose (mg/kg)')}</Label>
               <Input
                 id="config-max-daily-kg"
                 type="number"
@@ -608,7 +610,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-min-interval">Minimum interval (hours)</Label>
+              <Label htmlFor="config-min-interval">{t('Minimum interval (hours)')}</Label>
               <Input
                 id="config-min-interval"
                 type="number"
@@ -618,7 +620,7 @@ export function ConfigFormDialog({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-max-admins">Maximum administrations per window</Label>
+              <Label htmlFor="config-max-admins">{t('Maximum administrations per window')}</Label>
               <Input
                 id="config-max-admins"
                 type="number"
@@ -635,16 +637,16 @@ export function ConfigFormDialog({
         </section>
 
         <section className="flex flex-col gap-2">
-          <h3 className="text-sm font-semibold">Contraindications and warnings</h3>
+          <h3 className="text-sm font-semibold">{t('Contraindications and warnings')}</h3>
           <div className="flex flex-wrap items-end gap-2">
             <div className="flex min-w-56 flex-1 flex-col gap-1.5">
-              <Label htmlFor="config-suggestion">Add screening item (label only)</Label>
+              <Label htmlFor="config-suggestion">{t('Add screening item (label only)')}</Label>
               <Select
                 id="config-suggestion"
                 value={suggestionCode}
                 onChange={(event) => addSuggestion(event.target.value)}
               >
-                <option value="">Choose a screening item…</option>
+                <option value="">{t('Choose a screening item…')}</option>
                 {suggestions.map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.label}
@@ -667,13 +669,13 @@ export function ConfigFormDialog({
             </Button>
           </div>
           {contraindications.length === 0 ? (
-            <p className="text-sm text-text-secondary">No contraindications added yet.</p>
+            <p className="text-sm text-text-secondary">{t('No contraindications added yet.')}</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {contraindications.map((row, index) => (
                 <li key={index} className="grid gap-2 sm:grid-cols-[1fr_1.5fr_auto_auto] sm:items-end">
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`contra-code-${index}`}>Code</Label>
+                    <Label htmlFor={`contra-code-${index}`}>{t('Code')}</Label>
                     <Input
                       id={`contra-code-${index}`}
                       value={row.code}
@@ -687,7 +689,7 @@ export function ConfigFormDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`contra-label-${index}`}>Label</Label>
+                    <Label htmlFor={`contra-label-${index}`}>{t('Label')}</Label>
                     <Input
                       id={`contra-label-${index}`}
                       value={row.label}
@@ -701,7 +703,7 @@ export function ConfigFormDialog({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor={`contra-severity-${index}`}>Severity</Label>
+                    <Label htmlFor={`contra-severity-${index}`}>{t('Severity')}</Label>
                     <Select
                       id={`contra-severity-${index}`}
                       value={row.severity}
@@ -715,8 +717,8 @@ export function ConfigFormDialog({
                         )
                       }
                     >
-                      <option value="WARN">WARN — warning only</option>
-                      <option value="BLOCK">BLOCK — prevent calculation</option>
+                      <option value="WARN">{t('WARN — warning only')}</option>
+                      <option value="BLOCK">{t('BLOCK — prevent calculation')}</option>
                     </Select>
                   </div>
                   <Button
@@ -739,19 +741,19 @@ export function ConfigFormDialog({
         </section>
 
         <section className="flex flex-col gap-3">
-          <h3 className="text-sm font-semibold">Clinical source</h3>
+          <h3 className="text-sm font-semibold">{t('Clinical source')}</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-reference">Clinical reference</Label>
+              <Label htmlFor="config-reference">{t('Clinical reference')}</Label>
               <Input
                 id="config-reference"
                 value={clinicalReference}
                 onChange={(event) => setClinicalReference(event.target.value)}
-                placeholder="e.g. product leaflet title"
+                placeholder={t('e.g. product leaflet title')}
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="config-reference-version">Reference version / edition</Label>
+              <Label htmlFor="config-reference-version">{t('Reference version / edition')}</Label>
               <Input
                 id="config-reference-version"
                 value={referenceVersion}
@@ -760,7 +762,7 @@ export function ConfigFormDialog({
             </div>
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="config-reference-notes">Reference notes (optional)</Label>
+            <Label htmlFor="config-reference-notes">{t('Reference notes (optional)')}</Label>
             <Textarea
               id="config-reference-notes"
               rows={2}

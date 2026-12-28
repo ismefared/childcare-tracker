@@ -31,7 +31,11 @@ async function configureParacetamol(page: Page) {
   await productDialog.getByRole('button', { name: 'Save product' }).click();
   await expect(page.getByText('Test Paracetamol (Paracetamol)').first()).toBeVisible();
 
-  await page.getByRole('button', { name: /new draft configuration/i }).click();
+  await page
+    .getByRole('button', {
+      name: 'New draft configuration for Test Paracetamol (Paracetamol)',
+    })
+    .click();
   const configDialog = page.getByRole('dialog');
   await configDialog.getByLabel('Rule type').selectOption('MG_PER_KG');
   await configDialog.getByLabel('Dose (mg per kg)').fill('10');
@@ -44,7 +48,11 @@ async function configureParacetamol(page: Page) {
   await configDialog.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Draft — not verified').first()).toBeVisible();
 
-  await page.getByRole('button', { name: 'Verify', exact: true }).click();
+  await page
+    .getByRole('button', {
+      name: 'Verify configuration v1.0.0 for Test Paracetamol (Paracetamol)',
+    })
+    .click();
   const verifyDialog = page.getByRole('dialog');
   await verifyDialog.getByLabel('Verified by').fill('E2E Tester');
   await verifyDialog.getByLabel('Verification method').selectOption('LEAFLET_ATTESTATION');
@@ -53,7 +61,11 @@ async function configureParacetamol(page: Page) {
   await verifyDialog.getByRole('button', { name: 'Mark as verified' }).click();
   await expect(page.getByText('Verified — not active').first()).toBeVisible();
 
-  await page.getByRole('button', { name: 'Activate', exact: true }).click();
+  await page
+    .getByRole('button', {
+      name: 'Activate configuration v1.0.0 for Test Paracetamol (Paracetamol)',
+    })
+    .click();
   const activateDialog = page.getByRole('dialog');
   await activateDialog.getByRole('button', { name: 'Activate configuration' }).click();
   await expect(page.getByText('Active', { exact: true }).first()).toBeVisible();
@@ -185,4 +197,101 @@ test('offline shell serves the application after initial cache', async ({ page, 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
   await context.setOffline(false);
+});
+
+test('imports a product catalogue JSON as products and DRAFT configurations only', async ({ page }) => {
+  await page.goto('/settings');
+  const catalogue = {
+    format: 'childcare-product-catalogue',
+    version: 1,
+    notes: 'Synthetic e2e catalogue',
+    products: [
+      {
+        medicationId: 'PARACETAMOL',
+        brandName: 'Catalogue Paracetamol',
+        registrationNumber: 'MAL_SYNTHETIC_E2E',
+        formulation: 'ORAL_SUSPENSION',
+        concentrationMg: 120,
+        concentrationVolumeMl: 5,
+        measurementIncrementMl: 0.25,
+      },
+    ],
+    draftConfigs: [
+      {
+        productIndex: 0,
+        doseRule: { type: 'FIXED', doseMg: 5 },
+        maximumSingleDoseMg: 10,
+        maximumDailyDoseMg: 20,
+        cumulativeWindow: 'ROLLING_24H',
+        minimumIntervalHours: 6,
+        maximumAdministrationsPerDay: 2,
+        contraindications: [],
+        clinicalReference: 'Synthetic e2e catalogue source',
+        referenceVersion: 'test-1',
+      },
+    ],
+  };
+  await page.getByLabel('Select product catalogue file').setInputFiles({
+    name: 'catalogue.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(catalogue)),
+  });
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('Draft configurations')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Import products and drafts' }).click();
+  await expect(page.getByText('Catalogue import complete')).toBeVisible();
+  await expect(page.getByText('Catalogue Paracetamol (Paracetamol)').first()).toBeVisible();
+  await expect(page.getByText('KKM MAL_SYNTHETIC_E2E').first()).toBeVisible();
+  await expect(page.getByText('Draft — not verified').first()).toBeVisible();
+  await expect(page.getByText('Active', { exact: true })).toHaveCount(0);
+});
+
+test('bundled Malaysian catalogue imports automatically on first run', async ({ page }) => {
+  await page.goto('/settings');
+  await expect(
+    page.getByText('Acetamol Syrup 120mg/5ml (Paracetamol)').first(),
+  ).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('No medication products yet')).toHaveCount(0);
+
+  await page.getByLabel('Search products').fill('ZYRTEC');
+  await expect(page.getByText('ZYRTEC 1MG/ML ORAL SOLUTION (Cetirizine)').first()).toBeVisible();
+  await expect(page.getByText('KKM MAL20000739ARZ').first()).toBeVisible();
+
+  // The seeded catalogue ships one curated DRAFT configuration (Panadol) and nothing active.
+  await page.getByLabel('Search products').fill('Panadol Children Suspension 250');
+  await expect(
+    page.getByText('Panadol Children Suspension 250mg/5ml (Paracetamol)').first(),
+  ).toBeVisible();
+  await expect(page.getByText('Draft — not verified')).toHaveCount(1);
+  await expect(
+    page.getByRole('button', {
+      name: 'Verify configuration v1.0.0 for Panadol Children Suspension 250mg/5ml (Paracetamol)',
+    }),
+  ).toBeVisible();
+  await expect(page.getByText('Active', { exact: true })).toHaveCount(0);
+});
+
+test('language and theme preferences switch and persist across reloads', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Toggle colour theme' }).click();
+  await expect.poll(() =>
+    page.evaluate(() => document.documentElement.classList.contains('dark')),
+  ).toBe(true);
+
+  await page.getByLabel('Select language').selectOption('ms');
+  await expect(page.getByRole('heading', { name: 'Papan Pemuka' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe('ms');
+
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Papan Pemuka' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(true);
+  await expect(page.getByLabel('Pilih bahasa')).toHaveValue('ms');
+
+  const darkResults = await new AxeBuilder({ page }).analyze();
+  const seriousDark = darkResults.violations.filter((violation) =>
+    ['critical', 'serious'].includes(violation.impact ?? ''),
+  );
+  expect(seriousDark, JSON.stringify(seriousDark, null, 2)).toEqual([]);
 });

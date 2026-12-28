@@ -3,15 +3,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-contrast hover:opacity-90',
-        secondary: 'bg-secondary text-text-primary hover:bg-secondary/80',
-        outline: 'border border-border bg-surface text-text-primary hover:bg-surface-muted',
-        ghost: 'text-text-primary hover:bg-surface-muted',
-        danger: 'bg-danger text-white hover:opacity-90 dark:text-[#2a1014]',
+        primary:
+          'bg-primary text-primary-contrast shadow-[0_1px_2px_rgba(37,35,53,0.12)] hover:bg-primary-dark',
+        secondary: 'bg-secondary text-primary-dark hover:bg-primary-100 dark:hover:bg-primary-100',
+        outline: 'border border-border bg-surface text-text-primary hover:bg-surface-secondary',
+        ghost: 'text-text-secondary hover:bg-surface-secondary hover:text-text-primary',
+        danger: 'bg-danger text-white hover:opacity-90',
       },
       size: {
         sm: 'min-h-9 px-3 text-xs',
